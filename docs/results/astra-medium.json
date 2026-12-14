@@ -1,0 +1,267 @@
+{
+  "config": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "medium",
+    "dataset": "data/v2",
+    "questions_sha256": "d060005a420e12b56789dc4337ebe0d3fd284215bfc9d8d58bb40a060852852b",
+    "pairs_sha256": "5569d1edc4e4a3dba511bc71944f88635af91d76d97afbb91704978d7ded2748",
+    "prediction_sha256": "35cda54682093144adf6cc02548b8154c6124399d0912810b17a42d2c946410a",
+    "prompt": "Using only the circuit map and this six-second onboard recording, estimate which numbered turn the car passes at 3.00 seconds. Treat this question independently. Return a probability for every numbered turn on the map, in order from T1 to TN. Each probability must be between 0 and 1 and their sum must be 1. Return only a JSON object of the form {\"probabilities\":[p1,...,pN]} with numeric values.",
+    "seed": 653279,
+    "inputs": [
+      "map.png",
+      "clip.wav"
+    ],
+    "inference": "Fresh subagent per example with fork_turns=none. Native visual and audio inputs. No reference clips or cross-question memory. Filesystem access restricted by instruction only.",
+    "output": "All turn probabilities in order. JS arithmetic allowed to normalize. Format validation before write-once recording.",
+    "ranking": "Probability descending, then turn number ascending. Sector taken from top-ranked turn.",
+    "public_dataset": true
+  },
+  "metrics": {
+    "n": 283,
+    "top1": 0.349823,
+    "top3": 0.636042,
+    "sector": 0.540636,
+    "joint": 0.349823,
+    "within_one": 0.44523,
+    "nll": 1.975039,
+    "brier": 0.79883,
+    "sector_marginal": 0.575972,
+    "macro_top1": 0.367977,
+    "per_circuit": {
+      "maps/10.png": {
+        "n": 20,
+        "top1": 0.25,
+        "top3": 0.45,
+        "sector": 0.35,
+        "joint": 0.25,
+        "within_one": 0.35,
+        "nll": 2.244897,
+        "brier": 0.852298,
+        "sector_marginal": 0.5
+      },
+      "maps/14.png": {
+        "n": 23,
+        "top1": 0.26087,
+        "top3": 0.652174,
+        "sector": 0.478261,
+        "joint": 0.26087,
+        "within_one": 0.347826,
+        "nll": 1.839016,
+        "brier": 0.813494,
+        "sector_marginal": 0.478261
+      },
+      "maps/15.png": {
+        "n": 24,
+        "top1": 0.416667,
+        "top3": 0.666667,
+        "sector": 0.583333,
+        "joint": 0.416667,
+        "within_one": 0.458333,
+        "nll": 1.851525,
+        "brier": 0.7761,
+        "sector_marginal": 0.541667
+      },
+      "maps/150.png": {
+        "n": 18,
+        "top1": 0.166667,
+        "top3": 0.555556,
+        "sector": 0.444444,
+        "joint": 0.166667,
+        "within_one": 0.333333,
+        "nll": 2.283801,
+        "brier": 0.895788,
+        "sector_marginal": 0.5
+      },
+      "maps/151.png": {
+        "n": 13,
+        "top1": 0.615385,
+        "top3": 0.769231,
+        "sector": 0.769231,
+        "joint": 0.615385,
+        "within_one": 0.615385,
+        "nll": 1.647229,
+        "brier": 0.697972,
+        "sector_marginal": 0.769231
+      },
+      "maps/152.png": {
+        "n": 11,
+        "top1": 0.363636,
+        "top3": 0.909091,
+        "sector": 0.363636,
+        "joint": 0.363636,
+        "within_one": 0.363636,
+        "nll": 1.441696,
+        "brier": 0.659051,
+        "sector_marginal": 0.545455
+      },
+      "maps/19.png": {
+        "n": 9,
+        "top1": 0.666667,
+        "top3": 1.0,
+        "sector": 0.777778,
+        "joint": 0.666667,
+        "within_one": 0.666667,
+        "nll": 1.02881,
+        "brier": 0.499079,
+        "sector_marginal": 0.777778
+      },
+      "maps/2.png": {
+        "n": 23,
+        "top1": 0.391304,
+        "top3": 0.73913,
+        "sector": 0.434783,
+        "joint": 0.391304,
+        "within_one": 0.391304,
+        "nll": 1.884357,
+        "brier": 0.806898,
+        "sector_marginal": 0.478261
+      },
+      "maps/23.png": {
+        "n": 9,
+        "top1": 0.444444,
+        "top3": 0.777778,
+        "sector": 0.444444,
+        "joint": 0.444444,
+        "within_one": 0.444444,
+        "nll": 1.467283,
+        "brier": 0.651282,
+        "sector_marginal": 0.444444
+      },
+      "maps/39.png": {
+        "n": 18,
+        "top1": 0.444444,
+        "top3": 0.722222,
+        "sector": 0.722222,
+        "joint": 0.444444,
+        "within_one": 0.666667,
+        "nll": 1.513945,
+        "brier": 0.678789,
+        "sector_marginal": 0.722222
+      },
+      "maps/4.png": {
+        "n": 14,
+        "top1": 0.428571,
+        "top3": 0.785714,
+        "sector": 0.857143,
+        "joint": 0.428571,
+        "within_one": 0.642857,
+        "nll": 1.75202,
+        "brier": 0.790805,
+        "sector_marginal": 0.642857
+      },
+      "maps/46.png": {
+        "n": 11,
+        "top1": 0.363636,
+        "top3": 0.636364,
+        "sector": 0.545455,
+        "joint": 0.363636,
+        "within_one": 0.454545,
+        "nll": 1.693672,
+        "brier": 0.731922,
+        "sector_marginal": 0.818182
+      },
+      "maps/49.png": {
+        "n": 10,
+        "top1": 0.3,
+        "top3": 0.6,
+        "sector": 0.4,
+        "joint": 0.3,
+        "within_one": 0.3,
+        "nll": 2.05933,
+        "brier": 0.847943,
+        "sector_marginal": 0.5
+      },
+      "maps/55.png": {
+        "n": 14,
+        "top1": 0.5,
+        "top3": 0.642857,
+        "sector": 0.5,
+        "joint": 0.5,
+        "within_one": 0.5,
+        "nll": 1.936004,
+        "brier": 0.725295,
+        "sector_marginal": 0.571429
+      },
+      "maps/63.png": {
+        "n": 18,
+        "top1": 0.277778,
+        "top3": 0.555556,
+        "sector": 0.5,
+        "joint": 0.277778,
+        "within_one": 0.333333,
+        "nll": 2.378722,
+        "brier": 0.923403,
+        "sector_marginal": 0.666667
+      },
+      "maps/65.png": {
+        "n": 14,
+        "top1": 0.071429,
+        "top3": 0.285714,
+        "sector": 0.5,
+        "joint": 0.071429,
+        "within_one": 0.5,
+        "nll": 2.932786,
+        "brier": 0.984572,
+        "sector_marginal": 0.357143
+      },
+      "maps/70.png": {
+        "n": 34,
+        "top1": 0.294118,
+        "top3": 0.5,
+        "sector": 0.588235,
+        "joint": 0.294118,
+        "within_one": 0.411765,
+        "nll": 2.386323,
+        "brier": 0.880809,
+        "sector_marginal": 0.617647
+      }
+    },
+    "per_year": {
+      "2023": {
+        "n": 75,
+        "top1": 0.48,
+        "top3": 0.746667,
+        "sector": 0.68,
+        "joint": 0.48,
+        "within_one": 0.533333,
+        "nll": 1.650954,
+        "brier": 0.716095,
+        "sector_marginal": 0.653333
+      },
+      "2024": {
+        "n": 70,
+        "top1": 0.342857,
+        "top3": 0.642857,
+        "sector": 0.514286,
+        "joint": 0.342857,
+        "within_one": 0.457143,
+        "nll": 1.954536,
+        "brier": 0.826145,
+        "sector_marginal": 0.557143
+      },
+      "2025": {
+        "n": 64,
+        "top1": 0.328125,
+        "top3": 0.671875,
+        "sector": 0.484375,
+        "joint": 0.328125,
+        "within_one": 0.4375,
+        "nll": 1.936175,
+        "brier": 0.785893,
+        "sector_marginal": 0.578125
+      },
+      "2026": {
+        "n": 74,
+        "top1": 0.243243,
+        "top3": 0.486486,
+        "sector": 0.472973,
+        "joint": 0.243243,
+        "within_one": 0.351351,
+        "nll": 2.35651,
+        "brier": 0.868035,
+        "sector_marginal": 0.513514
+      }
+    }
+  }
+}

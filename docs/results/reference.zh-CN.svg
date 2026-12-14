@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1240" height="811" viewBox="0 0 1240 811" role="img" aria-labelledby="title desc">
+  <title id="title">Sound &amp; Track · 2024 同题对比</title>
+  <desc id="desc">图中依次为弯道 Top-1、弯道 Top-3 和计时段准确率。荧光绿代表 Astra Medium。</desc>
+  <defs>
+    <pattern id="checks" width="18" height="18" patternUnits="userSpaceOnUse">
+      <path fill="#f8f6e9" d="M0 0h9v9H0zm9 9h9v9H9z"/>
+    </pattern>
+    <g id="tire">
+      <rect width="36" height="19" rx="6" fill="#0a0e1a" stroke="#0a0e1a" stroke-width="2"/>
+      <path d="M6 4h23M6 15h23" stroke="#414d61" stroke-width="2.5"/>
+    </g><g id="car">
+      <path d="M-50-31L-16 0L-50 31M48-28L20 0L48 28M36-29V29" fill="none" stroke="#151b28" stroke-width="5"/>
+      <use xlink:href="#tire" x="-63" y="-41"/><use xlink:href="#tire" x="-63" y="22"/>
+      <use xlink:href="#tire" x="22" y="-40"/><use xlink:href="#tire" x="22" y="21"/>
+      <path d="M-75-21H-35Q-23-27 1-22L16-11L72-6V6L16 11L1 22Q-23 27-35 21H-75Z" fill="#ff5038" stroke="#0a101c" stroke-width="3"/>
+      <path d="M-63 0H68" stroke="#ffdfba" stroke-width="5"/>
+      <path d="M-80-29H-64V29H-80ZM64-34L81-36L78 0L81 36L64 34Z" fill="#ff573e" stroke="#0a101c" stroke-width="3"/>
+      <path d="M-76-22V22M72-30V-13M72 30V13" stroke="#fff2db" stroke-width="4"/>
+      <ellipse rx="20" ry="12" fill="#141c29"/>
+      <circle cx="-4" r="9" fill="#ccff41"/><path d="M0-7Q7 0 0 7" stroke="#172235" stroke-width="4" fill="none"/>
+    </g>
+    <pattern id="grid" patternUnits="userSpaceOnUse" width="40" height="40">
+      <path d="M0 40V0H40" stroke="#1d293e" fill="none"/><circle r="1.5" fill="#344058"/>
+    </pattern>
+    <clipPath id="frame"><rect width="1240" height="811" rx="25"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)" font-family="Arial, Helvetica, Microsoft YaHei, PingFang SC, sans-serif" font-weight="700">
+    <path fill="#101727" d="M0 0h1240v811H0z"/>
+    <path fill="url(#grid)" d="M0 0h1240v811H0z"/>
+    <path d="M0 0H1240V96H0Z" fill="#172338"/>
+    <path d="M0 91H1240" stroke="#40516a" stroke-width="3"/>
+    <path d="M0 91H327" stroke="#ff593c" stroke-width="7" stroke-dasharray="18 8"/>
+    <g transform="translate(47 32) skewX(-12)"><rect width="54" height="36" fill="url(#checks)"/></g>
+    <path d="M540 48h32l9-10 10 21 12-32 11 43 12-59 11 70 12-50 12 28 11-16 12 5h56" stroke="#ccff41" stroke-linejoin="round" fill="none" stroke-width="4"/>
+    <path d="M699 32h45M687 64h59" stroke="#7b933f" stroke-width="3"/>
+    <use xlink:href="#car" transform="translate(793 47) scale(.75)"/>
+<text x="119" y="64" font-size="39" text-anchor="start" fill="#fbf8ec" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">2024 同题对比</text>
+<text x="1197" y="57" font-size="24" text-anchor="end" fill="#b9cbe0" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">70 题   /   2024</text>
+<path d="M46 148l7-24h30l-7 24Z" fill="#ccff41"/>
+<text x="95" y="145" font-size="25" text-anchor="start" fill="#ccff41">GPT-6.3 Astra · Medium</text>
+<path d="M415 148l7-24h30l-7 24Z" fill="#81dafa"/>
+<text x="464" y="145" font-size="25" text-anchor="start" fill="#fbf8ec">Vector</text>
+<path d="M599 148l7-24h30l-7 24Z" fill="#ff7455"/>
+<text x="648" y="145" font-size="25" text-anchor="start" fill="#fbf8ec">PNG</text>
+<path d="M748 148l7-24h30l-7 24Z" fill="#96a7c2"/>
+<text x="797" y="145" font-size="25" text-anchor="start" fill="#fbf8ec">Random</text>
+<path d="M952 148l7-24h30l-7 24Z" fill="#ffcc76"/>
+<text x="1001" y="145" font-size="25" text-anchor="start" fill="#fbf8ec">Reference</text>
+<text x="257" y="203" font-size="28" text-anchor="middle" fill="#fbf8ec" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">弯道 Top-1</text>
+<text x="633" y="203" font-size="28" text-anchor="middle" fill="#fbf8ec" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">弯道 Top-3</text>
+<text x="1009" y="203" font-size="28" text-anchor="middle" fill="#fbf8ec" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">计时段</text>
+<text x="71" y="469" font-size="19" text-anchor="end" fill="#b9cbe0">0%</text>
+<path d="M82 462h350" stroke="#7183a0" stroke-width="2"/>
+<path d="M458 462h350" stroke="#7183a0" stroke-width="2"/>
+<path d="M834 462h350" stroke="#7183a0" stroke-width="2"/>
+<text x="71" y="413" font-size="19" text-anchor="end" fill="#b9cbe0">20%</text>
+<path d="M82 406h350" stroke="#35445e" stroke-width="2"/>
+<path d="M458 406h350" stroke="#35445e" stroke-width="2"/>
+<path d="M834 406h350" stroke="#35445e" stroke-width="2"/>
+<text x="71" y="357" font-size="19" text-anchor="end" fill="#b9cbe0">40%</text>
+<path d="M82 350h350" stroke="#35445e" stroke-width="2"/>
+<path d="M458 350h350" stroke="#35445e" stroke-width="2"/>
+<path d="M834 350h350" stroke="#35445e" stroke-width="2"/>
+<text x="71" y="301" font-size="19" text-anchor="end" fill="#b9cbe0">60%</text>
+<path d="M82 294h350" stroke="#35445e" stroke-width="2"/>
+<path d="M458 294h350" stroke="#35445e" stroke-width="2"/>
+<path d="M834 294h350" stroke="#35445e" stroke-width="2"/>
+<text x="71" y="245" font-size="19" text-anchor="end" fill="#b9cbe0">80%</text>
+<path d="M82 238h350" stroke="#35445e" stroke-width="2"/>
+<path d="M458 238h350" stroke="#35445e" stroke-width="2"/>
+<path d="M834 238h350" stroke="#35445e" stroke-width="2"/>
+<path fill="#ccff41" d="M91.00 462v-90.00l6-6h46V462Z"/>
+<text x="117" y="356" font-size="19" text-anchor="middle" fill="#ccff41" stroke="#101727" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill">34.29%</text>
+<path fill="#81dafa" d="M161.00 462v-90.00l6-6h46V462Z"/>
+<text x="187" y="356" font-size="19" text-anchor="middle" fill="#81dafa" stroke="#101727" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill">34.29%</text>
+<path fill="#ff7455" d="M231.00 462v-74.00l6-6h46V462Z"/>
+<text x="257" y="372" font-size="19" text-anchor="middle" fill="#ff7455" stroke="#101727" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill">28.57%</text>
+<path fill="#96a7c2" d="M301.00 462v-6.00l6-6h46V462Z"/>
+<text x="327" y="440" font-size="19" text-anchor="middle" fill="#96a7c2" stroke="#101727" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill">4.29%</text>
+<path fill="#ffcc76" d="M371.00 462v-58.00l6-6h46V462Z"/>
+<text x="397" y="388" font-size="19" text-anchor="middle" fill="#ffcc76" stroke="#101727" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill">22.86%</text>
+<path fill="#ccff41" d="M467.00 462v-174.00l6-6h46V462Z"/>
+<text x="493" y="272" font-size="19" text-anchor="middle" fill="#ccff41" stroke="#101727" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill">64.29%</text>
+<path fill="#81dafa" d="M537.00 462v-166.00l6-6h46V462Z"/>
+<text x="563" y="280" font-size="19" text-anchor="middle" fill="#81dafa" stroke="#101727" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill">61.43%</text>
+<path fill="#ff7455" d="M607.00 462v-154.00l6-6h46V462Z"/>
+<text x="633" y="292" font-size="19" text-anchor="middle" fill="#ff7455" stroke="#101727" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill">57.14%</text>
+<path fill="#96a7c2" d="M677.00 462v-62.00l6-6h46V462Z"/>
+<text x="703" y="384" font-size="19" text-anchor="middle" fill="#96a7c2" stroke="#101727" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill">24.29%</text>
+<path fill="#ffcc76" d="M747.00 462v-102.00l6-6h46V462Z"/>
+<text x="773" y="344" font-size="19" text-anchor="middle" fill="#ffcc76" stroke="#101727" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill">38.57%</text>
+<path fill="#ccff41" d="M843.00 462v-138.00l6-6h46V462Z"/>
+<text x="869" y="308" font-size="19" text-anchor="middle" fill="#ccff41" stroke="#101727" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill">51.43%</text>
+<path fill="#81dafa" d="M913.00 462v-126.00l6-6h46V462Z"/>
+<text x="939" y="320" font-size="19" text-anchor="middle" fill="#81dafa" stroke="#101727" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill">47.14%</text>
+<path fill="#ff7455" d="M983.00 462v-114.00l6-6h46V462Z"/>
+<text x="1009" y="332" font-size="19" text-anchor="middle" fill="#ff7455" stroke="#101727" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill">42.86%</text>
+<path fill="#96a7c2" d="M1053.00 462v-78.00l6-6h46V462Z"/>
+<text x="1079" y="368" font-size="19" text-anchor="middle" fill="#96a7c2" stroke="#101727" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill">30.00%</text>
+<path fill="#ffcc76" d="M1123.00 462v-102.00l6-6h46V462Z"/>
+<text x="1149" y="344" font-size="19" text-anchor="middle" fill="#ffcc76" stroke="#101727" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill">38.57%</text>
+<path fill="#152136" d="M0 494h1240v317H0z"/>
+<path d="M620 518V787" stroke="#394b67" stroke-width="2"/>
+<text x="48" y="539" font-size="28" text-anchor="start" fill="#fbf8ec" font-style="italic">NLL</text>
+<text x="572" y="538" font-size="20" text-anchor="end" fill="#b9cbe0" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">越低越好</text>
+<path fill="#293954" d="M48 560h414v31H48z"/>
+<path fill="#ccff41" d="M48 560h269.73l-9 31H48z"/>
+<text x="60" y="583" font-size="21" text-anchor="start" fill="#101727">Astra</text>
+<text x="572" y="584" font-size="24" text-anchor="end" fill="#ccff41">1.955</text>
+<path fill="#293954" d="M48 603h414v31H48z"/>
+<path fill="#81dafa" d="M48 603h314.39l-9 31H48z"/>
+<text x="60" y="626" font-size="21" text-anchor="start" fill="#101727">Vector</text>
+<text x="572" y="627" font-size="24" text-anchor="end" fill="#81dafa">2.278</text>
+<path fill="#293954" d="M48 646h414v31H48z"/>
+<path fill="#ff7455" d="M48 646h317.39l-9 31H48z"/>
+<text x="60" y="669" font-size="21" text-anchor="start" fill="#101727">PNG</text>
+<text x="572" y="670" font-size="24" text-anchor="end" fill="#ff7455">2.300</text>
+<path fill="#293954" d="M48 689h414v31H48z"/>
+<path fill="#96a7c2" d="M48 689h377.57l-9 31H48z"/>
+<text x="60" y="712" font-size="21" text-anchor="start" fill="#101727">Random</text>
+<text x="572" y="713" font-size="24" text-anchor="end" fill="#96a7c2">2.736</text>
+<path fill="#293954" d="M48 732h414v31H48z"/>
+<path fill="#ffcc76" d="M48 732h394.56l-9 31H48z"/>
+<text x="60" y="755" font-size="21" text-anchor="start" fill="#101727">Reference</text>
+<text x="572" y="756" font-size="24" text-anchor="end" fill="#ffcc76">2.859</text>
+<text x="664" y="539" font-size="28" text-anchor="start" fill="#fbf8ec" font-style="italic">BRIER</text>
+<text x="1188" y="538" font-size="20" text-anchor="end" fill="#b9cbe0" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">越低越好</text>
+<path fill="#293954" d="M664 560h414v31H664z"/>
+<path fill="#ccff41" d="M664 560h342.02l-9 31H664z"/>
+<text x="676" y="583" font-size="21" text-anchor="start" fill="#101727">Astra</text>
+<text x="1188" y="584" font-size="24" text-anchor="end" fill="#ccff41">0.826</text>
+<path fill="#293954" d="M664 603h414v31H664z"/>
+<path fill="#81dafa" d="M664 603h361.26l-9 31H664z"/>
+<text x="676" y="626" font-size="21" text-anchor="start" fill="#101727">Vector</text>
+<text x="1188" y="627" font-size="24" text-anchor="end" fill="#81dafa">0.873</text>
+<path fill="#293954" d="M664 646h414v31H664z"/>
+<path fill="#ff7455" d="M664 646h363.03l-9 31H664z"/>
+<text x="676" y="669" font-size="21" text-anchor="start" fill="#101727">PNG</text>
+<text x="1188" y="670" font-size="24" text-anchor="end" fill="#ff7455">0.877</text>
+<path fill="#293954" d="M664 689h414v31H664z"/>
+<path fill="#96a7c2" d="M664 689h386.80l-9 31H664z"/>
+<text x="676" y="712" font-size="21" text-anchor="start" fill="#101727">Random</text>
+<text x="1188" y="713" font-size="24" text-anchor="end" fill="#96a7c2">0.934</text>
+<path fill="#293954" d="M664 732h414v31H664z"/>
+<path fill="#ffcc76" d="M664 732h367.74l-9 31H664z"/>
+<text x="676" y="755" font-size="21" text-anchor="start" fill="#101727">Reference</text>
+<text x="1188" y="756" font-size="24" text-anchor="end" fill="#ffcc76">0.888</text>
+</g>
+</svg>

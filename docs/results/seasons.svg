@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1240" height="626" viewBox="0 0 1240 626" role="img" aria-labelledby="title desc">
+  <title id="title">Sound &amp; Track · BY SEASON</title>
+  <desc id="desc">Turn Top-1, Turn Top-3 and sector accuracy. Lime indicates Astra Medium.</desc>
+  <defs>
+    <pattern id="checks" width="18" height="18" patternUnits="userSpaceOnUse">
+      <path fill="#f8f6e9" d="M0 0h9v9H0zm9 9h9v9H9z"/>
+    </pattern>
+    <g id="tire">
+      <rect width="36" height="19" rx="6" fill="#0a0e1a" stroke="#0a0e1a" stroke-width="2"/>
+      <path d="M6 4h23M6 15h23" stroke="#414d61" stroke-width="2.5"/>
+    </g><g id="car">
+      <path d="M-50-31L-16 0L-50 31M48-28L20 0L48 28M36-29V29" fill="none" stroke="#151b28" stroke-width="5"/>
+      <use xlink:href="#tire" x="-63" y="-41"/><use xlink:href="#tire" x="-63" y="22"/>
+      <use xlink:href="#tire" x="22" y="-40"/><use xlink:href="#tire" x="22" y="21"/>
+      <path d="M-75-21H-35Q-23-27 1-22L16-11L72-6V6L16 11L1 22Q-23 27-35 21H-75Z" fill="#ff5038" stroke="#0a101c" stroke-width="3"/>
+      <path d="M-63 0H68" stroke="#ffdfba" stroke-width="5"/>
+      <path d="M-80-29H-64V29H-80ZM64-34L81-36L78 0L81 36L64 34Z" fill="#ff573e" stroke="#0a101c" stroke-width="3"/>
+      <path d="M-76-22V22M72-30V-13M72 30V13" stroke="#fff2db" stroke-width="4"/>
+      <ellipse rx="20" ry="12" fill="#141c29"/>
+      <circle cx="-4" r="9" fill="#ccff41"/><path d="M0-7Q7 0 0 7" stroke="#172235" stroke-width="4" fill="none"/>
+    </g>
+    <pattern id="grid" patternUnits="userSpaceOnUse" width="40" height="40">
+      <path d="M0 40V0H40" stroke="#1d293e" fill="none"/><circle r="1.5" fill="#344058"/>
+    </pattern>
+    <clipPath id="frame"><rect width="1240" height="626" rx="25"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)" font-family="Arial, Helvetica, Microsoft YaHei, PingFang SC, sans-serif" font-weight="700">
+    <path fill="#101727" d="M0 0h1240v626H0z"/>
+    <path fill="url(#grid)" d="M0 0h1240v626H0z"/>
+    <path d="M0 0H1240V96H0Z" fill="#172338"/>
+    <path d="M0 91H1240" stroke="#40516a" stroke-width="3"/>
+    <path d="M0 91H327" stroke="#ff593c" stroke-width="7" stroke-dasharray="18 8"/>
+    <g transform="translate(47 32) skewX(-12)"><rect width="54" height="36" fill="url(#checks)"/></g>
+    <path d="M540 48h32l9-10 10 21 12-32 11 43 12-59 11 70 12-50 12 28 11-16 12 5h56" stroke="#ccff41" stroke-linejoin="round" fill="none" stroke-width="4"/>
+    <path d="M699 32h45M687 64h59" stroke="#7b933f" stroke-width="3"/>
+    <use xlink:href="#car" transform="translate(793 47) scale(.75)"/>
+<text x="119" y="64" font-size="39" text-anchor="start" fill="#fbf8ec" font-style="italic">BY SEASON</text>
+<text x="1197" y="57" font-size="24" text-anchor="end" fill="#b9cbe0">ASTRA VALUES SHOWN</text>
+<path d="M63 148l7-24h30l-7 24Z" fill="#ccff41"/>
+<text x="112" y="145" font-size="25" text-anchor="start" fill="#ccff41">GPT-6.3 Astra · Medium</text>
+<path d="M492 148l7-24h30l-7 24Z" fill="#81dafa"/>
+<text x="541" y="145" font-size="25" text-anchor="start" fill="#fbf8ec">Vector</text>
+<path d="M723 148l7-24h30l-7 24Z" fill="#ff7455"/>
+<text x="772" y="145" font-size="25" text-anchor="start" fill="#fbf8ec">PNG</text>
+<path d="M931 148l7-24h30l-7 24Z" fill="#96a7c2"/>
+<text x="980" y="145" font-size="25" text-anchor="start" fill="#fbf8ec">Random</text>
+<text x="257" y="203" font-size="28" text-anchor="middle" fill="#fbf8ec" font-style="italic">TURN TOP-1</text>
+<text x="633" y="203" font-size="28" text-anchor="middle" fill="#fbf8ec" font-style="italic">TURN TOP-3</text>
+<text x="1009" y="203" font-size="28" text-anchor="middle" fill="#fbf8ec" font-style="italic">SECTOR</text>
+<text x="71" y="469" font-size="19" text-anchor="end" fill="#b9cbe0">0%</text>
+<path d="M82 462h350" stroke="#7183a0" stroke-width="2"/>
+<path d="M458 462h350" stroke="#7183a0" stroke-width="2"/>
+<path d="M834 462h350" stroke="#7183a0" stroke-width="2"/>
+<text x="71" y="413" font-size="19" text-anchor="end" fill="#b9cbe0">20%</text>
+<path d="M82 406h350" stroke="#35445e" stroke-width="2"/>
+<path d="M458 406h350" stroke="#35445e" stroke-width="2"/>
+<path d="M834 406h350" stroke="#35445e" stroke-width="2"/>
+<text x="71" y="357" font-size="19" text-anchor="end" fill="#b9cbe0">40%</text>
+<path d="M82 350h350" stroke="#35445e" stroke-width="2"/>
+<path d="M458 350h350" stroke="#35445e" stroke-width="2"/>
+<path d="M834 350h350" stroke="#35445e" stroke-width="2"/>
+<text x="71" y="301" font-size="19" text-anchor="end" fill="#b9cbe0">60%</text>
+<path d="M82 294h350" stroke="#35445e" stroke-width="2"/>
+<path d="M458 294h350" stroke="#35445e" stroke-width="2"/>
+<path d="M834 294h350" stroke="#35445e" stroke-width="2"/>
+<text x="71" y="245" font-size="19" text-anchor="end" fill="#b9cbe0">80%</text>
+<path d="M82 238h350" stroke="#35445e" stroke-width="2"/>
+<path d="M458 238h350" stroke="#35445e" stroke-width="2"/>
+<path d="M834 238h350" stroke="#35445e" stroke-width="2"/>
+<text x="113" y="500" font-size="21" text-anchor="middle" fill="#b9cbe0">2023</text>
+<text x="209" y="500" font-size="21" text-anchor="middle" fill="#b9cbe0">2024</text>
+<text x="305" y="500" font-size="21" text-anchor="middle" fill="#b9cbe0">2025</text>
+<text x="401" y="500" font-size="21" text-anchor="middle" fill="#b9cbe0">2026</text>
+<polyline points="113,439.60 209,450.00 305,453.25 401,435.51" stroke="#96a7c2" fill="none" stroke-linejoin="round" stroke-width="3.5"/>
+<circle cx="113" cy="439.60" r="5.5" stroke="#101727" stroke-width="2" fill="#96a7c2"/>
+<circle cx="209" cy="450.00" r="5.5" stroke="#101727" stroke-width="2" fill="#96a7c2"/>
+<circle cx="305" cy="453.25" r="5.5" stroke="#101727" stroke-width="2" fill="#96a7c2"/>
+<circle cx="401" cy="435.51" r="5.5" stroke="#101727" stroke-width="2" fill="#96a7c2"/>
+<polyline points="113,428.40 209,382.00 305,383.25 401,416.59" stroke="#ff7455" fill="none" stroke-linejoin="round" stroke-width="3.5"/>
+<circle cx="113" cy="428.40" r="5.5" stroke="#101727" stroke-width="2" fill="#ff7455"/>
+<circle cx="209" cy="382.00" r="5.5" stroke="#101727" stroke-width="2" fill="#ff7455"/>
+<circle cx="305" cy="383.25" r="5.5" stroke="#101727" stroke-width="2" fill="#ff7455"/>
+<circle cx="401" cy="416.59" r="5.5" stroke="#101727" stroke-width="2" fill="#ff7455"/>
+<polyline points="113,424.67 209,366.00 305,396.38 401,412.81" stroke="#81dafa" fill="none" stroke-linejoin="round" stroke-width="3.5"/>
+<circle cx="113" cy="424.67" r="5.5" stroke="#101727" stroke-width="2" fill="#81dafa"/>
+<circle cx="209" cy="366.00" r="5.5" stroke="#101727" stroke-width="2" fill="#81dafa"/>
+<circle cx="305" cy="396.38" r="5.5" stroke="#101727" stroke-width="2" fill="#81dafa"/>
+<circle cx="401" cy="412.81" r="5.5" stroke="#101727" stroke-width="2" fill="#81dafa"/>
+<polyline points="113,327.60 209,366.00 305,370.12 401,393.89" stroke="#ccff41" fill="none" stroke-linejoin="round" stroke-width="6"/>
+<circle cx="113" cy="327.60" r="8" stroke="#101727" stroke-width="2" fill="#ccff41"/>
+<text x="113" y="307.6" font-size="20" text-anchor="middle" fill="#ccff41" stroke="#101727" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill">48.00%</text>
+<circle cx="209" cy="366.00" r="8" stroke="#101727" stroke-width="2" fill="#ccff41"/>
+<text x="209" y="346" font-size="20" text-anchor="middle" fill="#ccff41" stroke="#101727" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill">34.29%</text>
+<circle cx="305" cy="370.12" r="8" stroke="#101727" stroke-width="2" fill="#ccff41"/>
+<text x="305" y="350.125" font-size="20" text-anchor="middle" fill="#ccff41" stroke="#101727" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill">32.81%</text>
+<circle cx="401" cy="393.89" r="8" stroke="#101727" stroke-width="2" fill="#ccff41"/>
+<text x="401" y="373.892" font-size="20" text-anchor="middle" fill="#ccff41" stroke="#101727" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill">24.32%</text>
+<text x="489" y="500" font-size="21" text-anchor="middle" fill="#b9cbe0">2023</text>
+<text x="585" y="500" font-size="21" text-anchor="middle" fill="#b9cbe0">2024</text>
+<text x="681" y="500" font-size="21" text-anchor="middle" fill="#b9cbe0">2025</text>
+<text x="777" y="500" font-size="21" text-anchor="middle" fill="#b9cbe0">2026</text>
+<polyline points="489,398.53 585,394.00 681,427.00 777,409.03" stroke="#96a7c2" fill="none" stroke-linejoin="round" stroke-width="3.5"/>
+<circle cx="489" cy="398.53" r="5.5" stroke="#101727" stroke-width="2" fill="#96a7c2"/>
+<circle cx="585" cy="394.00" r="5.5" stroke="#101727" stroke-width="2" fill="#96a7c2"/>
+<circle cx="681" cy="427.00" r="5.5" stroke="#101727" stroke-width="2" fill="#96a7c2"/>
+<circle cx="777" cy="409.03" r="5.5" stroke="#101727" stroke-width="2" fill="#96a7c2"/>
+<polyline points="489,308.93 585,302.00 681,322.00 777,329.57" stroke="#ff7455" fill="none" stroke-linejoin="round" stroke-width="3.5"/>
+<circle cx="489" cy="308.93" r="5.5" stroke="#101727" stroke-width="2" fill="#ff7455"/>
+<circle cx="585" cy="302.00" r="5.5" stroke="#101727" stroke-width="2" fill="#ff7455"/>
+<circle cx="681" cy="322.00" r="5.5" stroke="#101727" stroke-width="2" fill="#ff7455"/>
+<circle cx="777" cy="329.57" r="5.5" stroke="#101727" stroke-width="2" fill="#ff7455"/>
+<polyline points="489,290.27 585,290.00 681,326.38 777,322.00" stroke="#81dafa" fill="none" stroke-linejoin="round" stroke-width="3.5"/>
+<circle cx="489" cy="290.27" r="5.5" stroke="#101727" stroke-width="2" fill="#81dafa"/>
+<circle cx="585" cy="290.00" r="5.5" stroke="#101727" stroke-width="2" fill="#81dafa"/>
+<circle cx="681" cy="326.38" r="5.5" stroke="#101727" stroke-width="2" fill="#81dafa"/>
+<circle cx="777" cy="322.00" r="5.5" stroke="#101727" stroke-width="2" fill="#81dafa"/>
+<polyline points="489,252.93 585,282.00 681,273.88 777,325.78" stroke="#ccff41" fill="none" stroke-linejoin="round" stroke-width="6"/>
+<circle cx="489" cy="252.93" r="8" stroke="#101727" stroke-width="2" fill="#ccff41"/>
+<text x="489" y="232.933" font-size="20" text-anchor="middle" fill="#ccff41" stroke="#101727" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill">74.67%</text>
+<circle cx="585" cy="282.00" r="8" stroke="#101727" stroke-width="2" fill="#ccff41"/>
+<text x="585" y="262" font-size="20" text-anchor="middle" fill="#ccff41" stroke="#101727" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill">64.29%</text>
+<circle cx="681" cy="273.88" r="8" stroke="#101727" stroke-width="2" fill="#ccff41"/>
+<text x="681" y="253.875" font-size="20" text-anchor="middle" fill="#ccff41" stroke="#101727" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill">67.19%</text>
+<circle cx="777" cy="325.78" r="8" stroke="#101727" stroke-width="2" fill="#ccff41"/>
+<text x="777" y="304" font-size="20" text-anchor="middle" fill="#ccff41" stroke="#101727" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill">48.65%</text>
+<text x="865" y="500" font-size="21" text-anchor="middle" fill="#b9cbe0">2023</text>
+<text x="961" y="500" font-size="21" text-anchor="middle" fill="#b9cbe0">2024</text>
+<text x="1057" y="500" font-size="21" text-anchor="middle" fill="#b9cbe0">2025</text>
+<text x="1153" y="500" font-size="21" text-anchor="middle" fill="#b9cbe0">2026</text>
+<polyline points="865,353.73 961,378.00 1057,378.88 1153,340.92" stroke="#96a7c2" fill="none" stroke-linejoin="round" stroke-width="3.5"/>
+<circle cx="865" cy="353.73" r="5.5" stroke="#101727" stroke-width="2" fill="#96a7c2"/>
+<circle cx="961" cy="378.00" r="5.5" stroke="#101727" stroke-width="2" fill="#96a7c2"/>
+<circle cx="1057" cy="378.88" r="5.5" stroke="#101727" stroke-width="2" fill="#96a7c2"/>
+<circle cx="1153" cy="340.92" r="5.5" stroke="#101727" stroke-width="2" fill="#96a7c2"/>
+<polyline points="865,364.93 961,342.00 1057,304.50 1153,359.84" stroke="#ff7455" fill="none" stroke-linejoin="round" stroke-width="3.5"/>
+<circle cx="865" cy="364.93" r="5.5" stroke="#101727" stroke-width="2" fill="#ff7455"/>
+<circle cx="961" cy="342.00" r="5.5" stroke="#101727" stroke-width="2" fill="#ff7455"/>
+<circle cx="1057" cy="304.50" r="5.5" stroke="#101727" stroke-width="2" fill="#ff7455"/>
+<circle cx="1153" cy="359.84" r="5.5" stroke="#101727" stroke-width="2" fill="#ff7455"/>
+<polyline points="865,376.13 961,330.00 1057,308.88 1153,340.92" stroke="#81dafa" fill="none" stroke-linejoin="round" stroke-width="3.5"/>
+<circle cx="865" cy="376.13" r="5.5" stroke="#101727" stroke-width="2" fill="#81dafa"/>
+<circle cx="961" cy="330.00" r="5.5" stroke="#101727" stroke-width="2" fill="#81dafa"/>
+<circle cx="1057" cy="308.88" r="5.5" stroke="#101727" stroke-width="2" fill="#81dafa"/>
+<circle cx="1153" cy="340.92" r="5.5" stroke="#101727" stroke-width="2" fill="#81dafa"/>
+<polyline points="865,271.60 961,318.00 1057,326.38 1153,329.57" stroke="#ccff41" fill="none" stroke-linejoin="round" stroke-width="6"/>
+<circle cx="865" cy="271.60" r="8" stroke="#101727" stroke-width="2" fill="#ccff41"/>
+<text x="865" y="251.6" font-size="20" text-anchor="middle" fill="#ccff41" stroke="#101727" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill">68.00%</text>
+<circle cx="961" cy="318.00" r="8" stroke="#101727" stroke-width="2" fill="#ccff41"/>
+<text x="961" y="298" font-size="20" text-anchor="middle" fill="#ccff41" stroke="#101727" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill">51.43%</text>
+<circle cx="1057" cy="326.38" r="8" stroke="#101727" stroke-width="2" fill="#ccff41"/>
+<text x="1057" y="286.5" font-size="20" text-anchor="middle" fill="#ccff41" stroke="#101727" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill">48.44%</text>
+<circle cx="1153" cy="329.57" r="8" stroke="#101727" stroke-width="2" fill="#ccff41"/>
+<text x="1153" y="309.568" font-size="20" text-anchor="middle" fill="#ccff41" stroke="#101727" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill">47.30%</text>
+<path fill="#172338" d="M0 526h1240v100H0z"/>
+<text x="155" y="567" font-size="24" text-anchor="middle" fill="#fbf8ec">2023  /  75 clips</text>
+<text x="155" y="599" font-size="20" text-anchor="middle" fill="#b9cbe0">18 drivers · 10 teams</text>
+<path d="M310 543l-14 64" stroke="#40516a" stroke-width="2"/>
+<text x="465" y="567" font-size="24" text-anchor="middle" fill="#fbf8ec">2024  /  70 clips</text>
+<text x="465" y="599" font-size="20" text-anchor="middle" fill="#b9cbe0">15 drivers · 9 teams</text>
+<path d="M620 543l-14 64" stroke="#40516a" stroke-width="2"/>
+<text x="775" y="567" font-size="24" text-anchor="middle" fill="#fbf8ec">2025  /  64 clips</text>
+<text x="775" y="599" font-size="20" text-anchor="middle" fill="#b9cbe0">12 drivers · 9 teams</text>
+<path d="M930 543l-14 64" stroke="#40516a" stroke-width="2"/>
+<text x="1085" y="567" font-size="24" text-anchor="middle" fill="#fbf8ec">2026  /  74 clips</text>
+<text x="1085" y="599" font-size="20" text-anchor="middle" fill="#b9cbe0">17 drivers · 9 teams</text>
+</g>
+</svg>

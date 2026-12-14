@@ -8,6 +8,25 @@
 
 **v2 共 283 条真实录音，覆盖 17 条赛道、31 位车手和 2023–2026 四个赛季。** 录音取自 81 份练习赛、排位赛和正赛视频，全部使用实录声音。[题目](data/v2/questions.jsonl) · [答案、视频与时间戳](data/v2/pairs.jsonl) · [车手与车队](data/v2/coverage.json) · [评测结果](data/v2/metrics.json)
 
+## Astra Medium 与基线对比
+
+**GPT-6.3 Astra 在 medium 推理强度下，283 题中有 99 题准确猜中弯号。** 180 题的正确弯号进入前三，153 题的首选弯道落在正确计时段。
+
+![全部 283 题中，Astra Medium 的弯道 Top-1 为 34.98%，Top-3 为 63.60%，计时段准确率为 54.06%，NLL 为 1.975，Brier 为 0.799，五项均优于 Vector、PNG 和 Random。](docs/results/overall.zh-CN.svg)
+
+每题为 Astra 新建独立上下文，只提供地图、原始 WAV 和英文题面，让它给出所有弯道的概率。图中按首选弯道判定计时段。若将同一计时段的概率加总后再选，准确率升至 **57.60%**。
+
+<details>
+<summary>展开查看五种方法在 2024 年同一批 70 题上的表现</summary>
+
+![2024 年，Astra 和 Vector 的弯道 Top-1 均为 34.29%。Reference 的 Top-1 为 22.86%，Top-3 和计时段准确率均为 38.57%。](docs/results/reference.zh-CN.svg)
+
+Reference 使用 2023 年同赛道的带标签录音，缺少参考的四条赛道回退到均匀分布。它只评测 2024 年的题目，所以这里也只取其他方法在这 70 题上的成绩。
+
+</details>
+
+[分赛季表现](#分赛季表现) · [Astra 配置与成绩](docs/results/astra-medium.json) · [基线成绩](data/v2/metrics.json)
+
 ## 快速开始
 
 推荐使用 Python 3.12 虚拟环境。克隆后即可获得 WAV 和 PNG。
@@ -48,25 +67,19 @@ python -m soundntrack run --method reference --reference-year 2025 --test-year 2
 
 ## 基线
 
-| 方法 | 题数 | 弯道 Top‑1 | 弯道 Top‑3 | 计时段 | NLL ↓ | Brier ↓ |
-|---|---:|---:|---:|---:|---:|---:|
-| png | 283 | 20.85% | 52.30% | 42.05% | 2.364 | 0.886 |
-| random | 283 | 6.36% | 19.79% | 35.69% | 2.714 | 0.933 |
-| reference | 70 | 22.86% | 38.57% | 38.57% | 2.859 | 0.888 |
-| vector | 283 | 21.91% | 55.48% | 43.46% | 2.338 | 0.882 |
-
-PNG 从像素还原弯道几何，再与音频预测的速度曲线比较。Vector 直接读取无时间戳的几何。Random 用固定种子生成接近均匀分布的随机排名。三者每折留出整条赛道。Reference 使用 2023 年同赛道带标签录音预测 2024 年，缺参考的四条赛道回退到均匀分布，测试范围与前三种方法不同。基线概率由启发式规则转换，未经校准。[逐赛季、逐赛道成绩](data/v2/metrics.json)
+PNG 从像素还原弯道几何，再与音频预测的速度曲线比较。Vector 直接读取无时间戳的几何。Random 用固定种子生成接近均匀分布的随机排名。三者每折留出整条赛道。基线概率由启发式规则转换，未经校准。
 
 接入新方法时，把[模板](methods/_template/)复制到 `methods/my_method/`，实现 `fit(train)` 与 `predict(query)`，返回 `Prediction(probabilities=values)` 或 `Prediction.from_scores(logits)`。运行 `python -m soundntrack run --method my_method`。进程内基线每折复用训练好的模型，适合可信代码，外部推理请走 `blind`。
 
+## 分赛季表现
+
+![Astra、Vector、PNG 和 Random 的分赛季准确率。Astra 从 2023 年到 2026 年的弯道 Top-1 依次为 48.00%、34.29%、32.81%、24.32%。](docs/results/seasons.zh-CN.svg)
+
+Astra 的弯道 Top-1 从 2023 年的 **48.00%** 降至 2026 年的 **24.32%**。各赛季的赛道、车手、场次和音频混音也有变化，单凭这些成绩无法区分新规则的影响。
+
 ## 数据和复现
 
-| 赛季 | 题数 | 车手 | 车队名称 |
-|---|---:|---:|---:|
-| 2023 | 75 | 18 | 10 |
-| 2024 | 70 | 15 | 9 |
-| 2025 | 64 | 12 | 9 |
-| 2026 | 74 | 17 | 9 |
+运行 `python docs/results/render.py` 可根据已保存的评测结果重新生成中英文图表。
 
 四季合并去重后有 31 位车手，按录音当时的车队名称计有 15 个，包含改名。各年覆盖不同。每张地图至少有三位车手，至少一个弯没出现、一个弯出现三次以上。同一视频内的选中片段互不重叠。[抽样代码](synthesis/curate.py)在满足覆盖条件的前提下随机选题。弯道标签通过引擎转速和位置数据估计，剪辑点和密集弯道附近仍可能有误差。
 

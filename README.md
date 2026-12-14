@@ -8,6 +8,25 @@
 
 **v2 · 283 real onboard clips · 17 circuits · 31 drivers · 2023–2026.** The release draws from 81 recordings of practice, qualifying and races. Each WAV contains recorded engine sound. [Questions](data/v2/questions.jsonl) · [Answers, video URLs and timestamps](data/v2/pairs.jsonl) · [Drivers and teams](data/v2/coverage.json) · [Metrics](data/v2/metrics.json)
 
+## Astra Medium vs. baselines
+
+**GPT-6.3 Astra (medium) identified the exact turn in 99 of 283 clips.** The correct turn made its top three in 180 clips. Its first choice placed the car in the correct timing sector 153 times.
+
+![All 283 clips. Astra Medium leads Vector, PNG and Random with 34.98% turn Top-1, 63.60% Top-3, 54.06% sector accuracy, 1.975 NLL and 0.799 Brier.](docs/results/overall.svg)
+
+Astra received the map, the original WAV and the English prompt in a fresh context for every question. It returned a probability for every turn. Grouping those probabilities by sector raised sector accuracy to **57.60%**. The chart uses the sector of the top-ranked turn.
+
+<details>
+<summary>Compare all five methods on the same 70 clips from 2024</summary>
+
+![2024 only. Astra and Vector tie at 34.29% Top-1. Reference scores 22.86% Top-1, 38.57% Top-3 and 38.57% sector accuracy.](docs/results/reference.svg)
+
+Reference uses labeled 2023 recordings from the same circuit, with a uniform fallback for four missing circuits. Its test set covers only 2024, so this comparison uses the 2024 results for every method.
+
+</details>
+
+[Season trends](#results-by-season) · [Astra run and scores](docs/results/astra-medium.json) · [Baseline scores](data/v2/metrics.json)
+
 ## Quick start
 
 Use Python 3.12 in a virtual environment. A normal clone includes the WAVs and PNGs.
@@ -48,25 +67,19 @@ The offline scorer expects exactly one JSONL row per selected ID with fields `id
 
 ## Baselines
 
-| Method | Clips | Turn Top‑1 | Turn Top‑3 | Sector | NLL ↓ | Brier ↓ |
-|---|---:|---:|---:|---:|---:|---:|
-| png | 283 | 20.85% | 52.30% | 42.05% | 2.364 | 0.886 |
-| random | 283 | 6.36% | 19.79% | 35.69% | 2.714 | 0.933 |
-| reference | 70 | 22.86% | 38.57% | 38.57% | 2.859 | 0.888 |
-| vector | 283 | 21.91% | 55.48% | 43.46% | 2.338 | 0.882 |
-
-PNG learns speed profiles from audio and compares them with geometry traced from pixels. Vector receives untimed geometry directly. Random uses a seeded, nearly uniform distribution with random ordering. These three hold out a whole circuit per fold. Reference uses labeled audio from the same circuit in 2023 to identify turns in 2024, with a uniform fallback for four missing circuits. It has a different test population. The probabilities are heuristic and uncalibrated. [See results per season and track](data/v2/metrics.json).
+PNG learns speed profiles from audio and compares them with geometry traced from pixels. Vector receives untimed geometry directly. Random uses a seeded, nearly uniform distribution with random ordering. These three hold out a whole circuit per fold. The baseline probabilities are heuristic and uncalibrated.
 
 To add a method, copy [the template](methods/_template/) to `methods/my_method/`, implement `fit(train)` and `predict(query)`, then run `python -m soundntrack run --method my_method`. Return `Prediction(probabilities=values)` or `Prediction.from_scores(logits)`. The in-process runner is for trusted baselines and reuses the fitted model per fold. Use `blind` for external inference.
 
+## Results by season
+
+![Season accuracy for Astra, Vector, PNG and Random. Astra's turn Top-1 was 48.00% in 2023, 34.29% in 2024, 32.81% in 2025 and 24.32% in 2026.](docs/results/seasons.svg)
+
+Astra's Top-1 fell from **48.00%** in 2023 to **24.32%** in 2026. The circuits, drivers, sessions and audio mixes vary by season, so these results cannot isolate the effect of the 2026 regulations.
+
 ## Data and reproduction
 
-| Season | Clips | Drivers | Team names |
-|---|---:|---:|---:|
-| 2023 | 75 | 18 | 10 |
-| 2024 | 70 | 15 | 9 |
-| 2025 | 64 | 12 | 9 |
-| 2026 | 74 | 17 | 9 |
+Regenerate the figures from the saved scores with `python docs/results/render.py`.
 
 Across all four seasons the set covers 31 driver codes and 15 contemporary team names, including rebrands. Coverage varies by season. Each map contains at least three drivers, at least one absent turn and one turn sampled three or more times. Clips from the same video never overlap. The [curation code](synthesis/curate.py) uses randomized selection with coverage constraints. This is a curated distribution. Timing labels are estimates derived from RPM alignment and location, with uncertainty near cuts and closely spaced turns.
 
