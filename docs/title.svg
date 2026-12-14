@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 388" width="1280" height="388" role="img" aria-labelledby="title desc">
+  <title id="title">Sound &amp; Track</title>
+  <desc id="desc">A lime waveform turns into a race circuit. A red car dives into the mystery corner.</desc>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M0 40V0H40" stroke="#202b40" fill="none"/>
+      <circle r="1.7" fill="#364561"/>
+    </pattern>
+    <pattern id="checks" width="18" height="18" patternUnits="userSpaceOnUse">
+      <path fill="#f8f6e9" d="M0 0h9v9H0zm9 9h9v9H9z"/>
+    </pattern>
+    <path id="track" d="M696 224H782C900 224 835 65 954 65H1117C1248 65 1267 244 1124 244H1019C939 244 934 335 1010 335H1320"/>
+    <path id="spark" d="M0-23Q3-3 21 0Q3 3 0 23Q-3 3-21 0Q-3-3 0-23Z"/>
+    <g id="tire">
+      <rect width="36" height="19" rx="6" fill="#0a0e1a" stroke="#0a0e1a" stroke-width="2"/>
+      <path d="M6 4h23M6 15h23" stroke="#414d61" stroke-width="2.5"/>
+    </g>
+    <clipPath id="frame"><rect width="1280" height="388" rx="25"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1280" height="388" fill="#101727"/>
+    <rect width="1280" height="388" fill="url(#grid)"/>
+    <path d="M0 110H370M0 125H210M0 233H310M0 249H200" stroke="#334059" stroke-width="6"/>
+    <!-- Hand-drawn italic wordmark, independent of installed fonts. -->
+    <g transform="translate(113 67) skewX(-13) scale(1.22 1.08)" fill="#fbf8ec" fill-rule="evenodd">
+      <path d="M83 0H24Q0 0 0 24V36Q0 57 22 57H54V70H0V92H60Q84 92 84 69V55Q84 35 62 35H30V22H83Z"/>
+      <path transform="translate(92)" d="M26 0H62Q88 0 88 26V66Q88 92 62 92H26Q0 92 0 66V26Q0 0 26 0M35 23Q30 23 30 29V63Q30 69 35 69H53Q58 69 58 63V29Q58 23 53 23Z"/>
+      <path transform="translate(188)" d="M0 0H30V63Q30 69 36 69H51Q57 69 57 63V0H87V67Q87 92 61 92H26Q0 92 0 67Z"/>
+      <path transform="translate(284)" d="M0 92V0H33L62 49V0H90V92H57L28 44V92Z"/>
+      <path transform="translate(383)" d="M0 0H58Q88 0 88 29V63Q88 92 58 92H0ZM30 23V69H50Q58 69 58 61V31Q58 23 50 23Z"/>
+      <g transform="translate(0 104)" fill="#ccff41">
+        <path d="M0 0H87V24H59V92H28V24H0Z"/>
+        <path transform="translate(95)" d="M0 92V0H62Q87 0 87 24V37Q87 55 71 59L92 92H57L37 62H30V92ZM30 22V41H51Q57 41 57 35V28Q57 22 51 22Z"/>
+        <path transform="translate(188)" d="M0 92L28 0H72L100 92H68L64 75H35L31 92ZM40 54H59L50 20Z"/>
+        <path transform="translate(292)" d="M82 0H28Q0 0 0 26V66Q0 92 28 92H82V68H38Q30 68 30 60V32Q30 24 38 24H82Z"/>
+        <path transform="translate(383)" d="M0 0H30V35H35L55 0H90L60 44L93 92H56L35 57H30V92H0Z"/>
+      </g>
+    </g>
+
+    <g transform="translate(55 303) skewX(-13)">
+      <rect width="82" height="18" fill="url(#checks)"/>
+      <path d="M98 3H565" stroke="#43516a" stroke-width="3"/>
+      <path d="M98 15H400" stroke="#43516a" stroke-width="3"/>
+      <path d="M455 10H567" stroke="#ff593c" stroke-width="8" stroke-dasharray="15 6"/>
+    </g>
+    <!-- Kerbs, asphalt, centerline and finishing stripe. -->
+    <g fill="none">
+      <use xlink:href="#track" stroke="#0a101c" stroke-width="89"/>
+      <use xlink:href="#track" stroke="#d9e1ed" stroke-width="75"/>
+      <use xlink:href="#track" stroke="#ff553a" stroke-width="75" stroke-dasharray="15 15"/>
+      <use xlink:href="#track" stroke="#11192a" stroke-width="61"/>
+      <use xlink:href="#track" stroke="#313e56" stroke-width="55"/>
+      <use xlink:href="#track" stroke="#e6eadb" stroke-opacity=".75" stroke-width="3" stroke-dasharray="13 11"/>
+    </g>
+    <path d="M650 181H744V268H650Z" fill="#101727"/>
+    <path d="M650 181H744V268H650Z" fill="url(#grid)"/>
+    <rect x="1161" y="308" width="27" height="54" fill="url(#checks)"/>
+    <path d="M649 224H665L674 210L687 243L701 187L715 264L731 161L747 276L761 199L775 236L788 223C840 218 850 179 863 144S893 65 950 65H987" fill="none" stroke="#ccff41" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <g fill="none" stroke="#ccff41" stroke-linecap="round">
+      <path d="M899 59Q919 47 955 48H1043" stroke-width="4"/>
+      <path d="M916 88L1012 84" stroke-width="3"/>
+    </g>
+    <!-- Top-down open-wheel car. -->
+    <g transform="translate(1067 65) rotate(2)">
+      <path d="M-50-31L-16 0L-50 31M48-28L20 0L48 28M36-29V29" fill="none" stroke="#151b28" stroke-width="5"/>
+      <use xlink:href="#tire" x="-63" y="-41"/><use xlink:href="#tire" x="-63" y="22"/>
+      <use xlink:href="#tire" x="22" y="-40"/><use xlink:href="#tire" x="22" y="21"/>
+      <path d="M-75-21H-35Q-23-27 1-22L16-11L72-6V6L16 11L1 22Q-23 27-35 21H-75Z" fill="#ff5038" stroke="#0a101c" stroke-width="3"/>
+      <path d="M-63 0H68" stroke="#ffdfba" stroke-width="5"/>
+      <path d="M-80-29H-64V29H-80ZM64-34L81-36L78 0L81 36L64 34Z" fill="#ff573e" stroke="#0a101c" stroke-width="3"/>
+      <path d="M-76-22V22M72-30V-13M72 30V13" stroke="#fff2db" stroke-width="4"/>
+      <ellipse rx="20" ry="12" fill="#141c29"/>
+      <circle cx="-4" r="9" fill="#ccff41"/><path d="M0-7Q7 0 0 7" stroke="#172235" stroke-width="4" fill="none"/>
+    </g>
+    <g transform="translate(1092 161) rotate(8)">
+      <path d="M0 72C-8 60-49 24-49-5A49 49 0 1 1 49-5C49 24 8 60 0 72Z" fill="#ccff41" stroke="#101727" stroke-width="5"/>
+      <path d="M-15-15C-15-37 20-37 15-14C13-4 0-7 0 7" stroke="#101727" stroke-width="11" stroke-linecap="round" fill="none"/>
+      <circle cy="25" r="6" fill="#101727"/>
+    </g>
+    <g transform="translate(664 157) rotate(-12)">
+      <circle r="43" fill="#ff593c" stroke="#101727" stroke-width="7"/>
+      <path fill="none" stroke="#101727" stroke-width="8.5" d="M20 22L-10-6C-32-27 12-31 3-12C-2-4-21-3-19 11C-17 28 13 24 19-5"/>
+    </g>
+    <use xlink:href="#spark" fill="#fff6df" transform="translate(783 80)"/>
+    <use xlink:href="#spark" fill="#ff593c" transform="translate(815 56) scale(.48)"/>
+    <use xlink:href="#spark" fill="#ccff41" transform="translate(875 313) scale(.7)"/>
+    <path d="M1212 51l18-21m-6 36 29-12m-16 30 20 1" stroke="#ccff41" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</svg>

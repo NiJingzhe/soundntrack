@@ -1,0 +1,74 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+from soundntrack.__main__ import parameters
+from soundntrack.dataset import Dataset, read
+from soundntrack.runner import available, evaluate, folds
+from soundntrack.score import score
+from soundntrack.verify import verify
+
+
+class BenchmarkTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = Dataset("data/pilot")
+
+    def test_sample(self):
+        verify(self.data)
+        self.assertEqual(len(self.data.ids()), 283)
+        q = self.data.query(self.data.ids()[0])
+        self.assertIsNone(q.geometry)
+        self.assertFalse(hasattr(q, "turn"))
+        self.assertEqual(q.cached.descriptors.shape, (540,))
+        self.assertIsNone(q.audio)
+
+    def test_protocols(self):
+        data = self.data
+        for mode in ("unseen", "reference"):
+            tested = []
+            for train, test in folds(data, mode, 2023, 2024):
+                self.assertTrue(set(train).isdisjoint(test))
+                train_maps = {data.questions[i]["image"] for i in train}
+                test_maps = {data.questions[i]["image"] for i in test}
+                self.assertEqual(len(test_maps), 1)
+                if mode == "unseen":
+                    self.assertTrue(test_maps.isdisjoint(train_maps))
+                else:
+                    self.assertEqual(train_maps, test_maps)
+                    self.assertEqual({data.years[i] for i in train}, {2023})
+                tested.extend(test)
+            self.assertCountEqual(tested, data.ids(2024 if mode == "reference" else None))
+        with self.assertRaises(ValueError):
+            list(folds(data, "reference", 2024, 2023))
+
+    def test_invalid_predictions(self):
+        data = self.data
+        perfect = [
+            dict(id=i, sector=a["sector"], turns=[a["turn"]]) for i, a in data.answers.items()
+        ]
+        self.assertEqual(score(data, perfect, data.ids())["joint"], 1)
+        for bad in [perfect[1:], perfect[1:] + perfect[1:2]]:
+            with self.assertRaises(ValueError):
+                score(data, bad, data.ids())
+        for patch in [
+            dict(turns=[1, 1]),
+            dict(turns=[]),
+            dict(turns=[0]),
+            dict(turns=[True]),
+            dict(turns=[100]),
+            dict(sector=4),
+        ]:
+            with self.assertRaises(ValueError):
+                score(data, [perfect[0] | patch] + perfect[1:], data.ids())
+
+    def test_run(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for name in ("png", "vector", "random", "reference"):
+                self.assertIn(name, available())
+                options = parameters(["trees=4", "jobs=1"]) if name in ("png", "vector") else {}
+                result = evaluate(self.data, name, Path(tmp), options)
+                preds = read(Path(tmp) / name / "predictions.jsonl")
+                ids = self.data.ids(2024 if name == "reference" else None)
+                self.assertEqual(result["n"], len(ids))
+                self.assertEqual(score(self.data, preds, ids)["top1"], result["top1"])

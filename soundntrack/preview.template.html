@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>听声识弯 · Sound & Track</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff2f5;color:#142d45;font-family:Inter,"Segoe UI","Microsoft YaHei",sans-serif}main{width:min(1370px,94%);margin:0 auto}header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:25px 0 20px}
+.logo{font-size:19px;letter-spacing:-.6px;font-weight:850}.logo i{display:inline-block;background:repeating-linear-gradient(90deg,#0677bd 0 6px,transparent 6px 10px);transform:skew(-23deg);width:28px;height:16px;margin-right:10px}
+#score{font-size:14px;font-weight:600}section{display:grid;grid-template-columns:1.8fr 1fr;gap:16px;align-items:stretch}
+.panel{border:1px solid #dce4ed;border-radius:18px;background:white;padding:clamp(18px,2.1vw,32px)}
+.chart{display:flex;flex-direction:column;background:#f8fafc;padding:12px 14px 15px;justify-content:center}img{display:block;width:100%} h1{font-size:clamp(22px,2vw,31px);letter-spacing:-.6px;margin:9px 0}p{font-size:14px;color:#597086;line-height:1.7;margin:6px 0 14px}.small{font:600 12px Consolas,monospace;letter-spacing:.7px;color:#547086}
+button,.link{cursor:pointer;border:none;background:#edf2f7;color:inherit;padding:11px 14px;border-radius:9px;font-weight:650;font-size:14px;transition:background .12s}button:hover:not(:disabled){background:#d9e7f2}button:focus-visible{outline:3px solid #6dc3ef}button:disabled{cursor:default}.dark,.dark:hover:not(:disabled){background:#132e48;color:#fff}.dark:hover:not(:disabled){background:#24547d}
+#controls{border-top:1px solid #e1e9f1;padding:18px 0 15px;display:flex;align-items:center;gap:16px}#play{height:48px;width:48px;border-radius:50%;font-size:19px;padding:0;flex-shrink:0}#wave{width:100%;height:48px;cursor:crosshair;position:relative;display:flex;align-items:center;gap:1px}
+#wave b{display:block;flex:1;background:#a3b4c6;border-radius:3px;pointer-events:none}#wave .played{background:#0677bd}#wave:after{content:"";position:absolute;left:50%;width:2px;height:100%;background:#e24c16}#time{display:flex;justify-content:space-between;font:11px Consolas,monospace;color:#587089;margin-top:3px}
+#choices{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:10px 0 17px}#choices button{padding:9px 0;font-size:15px;border:2px solid transparent}#choices .chosen{border-color:#0877bd;color:#075f9e;background:#e6f5ff}#choices .good{background:#c7f2dd;color:#06583e;border-color:#0a886d}#choices .wrong{background:#ffdfce;color:#a23c17;border-color:#cf542d}
+#submit:disabled{opacity:.45}.result{border-top:1px solid #d8e1ea;padding-top:12px;margin:13px 0 0;font-size:14px;line-height:1.8}.result strong{font-size:17px}.result a{color:#066dac;text-decoration:none}
+footer{margin-top:14px;color:#587089;font-size:12px;padding-bottom:22px}.quiet{background:transparent;padding:5px;color:#587089}
+@media(max-width:900px){section{display:flex;flex-direction:column}main{max-width:660px}header{padding:16px 0}#choices{grid-template-columns:repeat(6,1fr)}footer{flex-wrap:wrap}.chart{padding:4px}.logo{font-size:16px}}
+</style></head><body>
+<main>
+<header><div class="logo"><i></i>SOUND & TRACK</div><div id="score"></div></header>
+<section>
+<div class="panel chart"><img id="map" alt="带编号、方向和三个计时段的赛道图"></div>
+<div class="panel">
+<div class="row small"><span id="progress"></span><span>6 SEC</span></div>
+<h1>第 3 秒，赛车在哪个弯？</h1>
+<p>听降挡、收油和出弯加速的节奏。橙线标出要判断的时刻，弯号对应的计时段会自动填入。</p>
+<div id="controls"><button id="play" class="dark" aria-label="播放或暂停">▶</button><div style="flex:1"><div id="wave" title="点击跳转"></div><div id="time"><span>0:00</span><strong style="color:#c54c12">0:03</strong><span>0:06</span></div></div></div>
+<div id="choices"></div>
+<div class="row"><button id="skip">跳过</button><button class="dark" id="submit" disabled>确认答案</button></div>
+<div id="feedback" class="result" hidden aria-live="polite"></div>
+</div></section>
+<footer><span>本地试听 · 非官方研究样本 · 第 3 秒为定位时刻</span><button id="reset" class="quiet">打乱顺序并重新开始 ↻</button></footer>
+</main><audio id="audio" preload="auto"></audio>
+<script>
+const data=/*QUIZ*/;
+const $=id=>document.getElementById(id),audio=$('audio')
+let index=0,selected=null,revealed=false,correct=0,total=0
+function stats(){$('score').textContent='答对 '+correct+' / '+total+' 题'}
+function draw(){
+ const q=data[index]
+ selected=null; revealed=false; audio.pause(); audio.src=q.audio
+ $('map').src=q.image
+ $('progress').textContent='ONBOARD   /   '+String(index+1).padStart(3,'0')+' OF '+data.length
+ $('feedback').hidden=true; $('skip').hidden=false; $('submit').textContent='确认答案'; $('submit').disabled=true
+ $('choices').replaceChildren(); $('wave').replaceChildren()
+ q.peaks.forEach(v=>{const e=document.createElement('b');e.style.height=Math.max(3,v)+'%';$('wave').append(e)})
+ q.sectors.forEach((s,i)=>{const b=document.createElement('button');b.textContent='T'+(i+1);b.onclick=()=>{
+  if(revealed)return
+  selected=i+1; [...$('choices').children].forEach(x=>x.className=''); b.className='chosen'
+  $('submit').textContent='确认  S'+s+' · T'+selected;$('submit').disabled=false
+ };$('choices').append(b)})
+ stats()
+}
+function advance(){index=(index+1)%data.length;draw()}
+$('submit').onclick=()=>{
+ if(revealed){advance();return}
+ const q=data[index],a=q.answer,m=q.provenance,ok=selected===a.turn
+ revealed=true;total++;correct+=Number(ok);stats()
+ const keys=$('choices').children
+ for(const k of keys)k.disabled=true
+ keys[selected-1].className='wrong';keys[a.turn-1].className='good'
+ const panel=$('feedback')
+ panel.replaceChildren()
+ const title=document.createElement('strong')
+ title.textContent=(ok?'答对了':'答案')+' · S'+a.sector+' / T'+a.turn
+ panel.append(title,document.createElement('br'),m.year+' '+m.track+' · '+m.driver+' · '+('第 '+m.lap_number+' 圈'),document.createElement('br'),'中心附近约 '+m.speed_kph+' km/h · '+m.gear+' 挡 · '+m.rpm+' rpm')
+ if(m.video && m.video.startsWith('https://')){
+  const link=document.createElement('a')
+  const url=new URL(m.video);url.searchParams.set('t',Math.floor(m.clip_start_s)+'s')
+  link.href=url;link.target='_blank';link.rel='noreferrer';link.textContent='查看原始车载画面 ↗'
+  panel.append(document.createElement('br'),link)
+ }
+ $('feedback').hidden=false;$('skip').hidden=true;$('submit').textContent='下一题 →'
+}
+$('skip').onclick=advance;$('reset').onclick=()=>{
+ for(let i=data.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[data[i],data[j]]=[data[j],data[i]]}
+ index=0;correct=0;total=0;draw()
+}
+$('play').onclick=()=>audio.paused?audio.play():audio.pause()
+audio.onplay=()=>{$('play').textContent='Ⅱ';paint()};audio.onpause=()=>{$('play').textContent='▶'}
+function paint(){[...$('wave').children].forEach((b,i)=>b.classList.toggle('played',i<audio.currentTime*20));if(!audio.paused)requestAnimationFrame(paint)}
+$('wave').onclick=e=>{audio.currentTime=6*e.offsetX/$('wave').clientWidth;if(audio.paused)paint()}
+document.onkeydown=e=>{if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();$('play').click()}}
+draw()
+</script></body></html>
