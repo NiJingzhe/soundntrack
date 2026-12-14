@@ -60,6 +60,20 @@ def parse():
     one.add_argument("--year", type=int)
     one.add_argument("--timeout", type=int, default=180)
     one.add_argument("--adapter", nargs=argparse.REMAINDER, required=True)
+    harbor = sub.add_parser("harbor", help="export or run independent agent tasks")
+    actions = harbor.add_subparsers(dest="action", required=True)
+    for action in ("export", "run", "score"):
+        p = actions.add_parser(action)
+        p.add_argument("--data", type=Path, default=Path("data/v2"))
+        p.add_argument("--out", type=Path, required=True)
+        p.add_argument("--year", type=int)
+        p.add_argument("--limit", type=int, help="first N selected questions for smoke tests")
+        if action == "run":
+            p.add_argument("--agent", default="codex", choices=["codex", "oracle"])
+            p.add_argument("--model", help="provider/model for Codex")
+            p.add_argument("--concurrency", type=int, default=2)
+        if action == "score":
+            p.add_argument("--job", type=Path, required=True)
     dataset("preview", "create a local self-test page in the dataset directory")
     v = dataset("verify", "validate audio, maps, labels and disjoint splits")
     v.add_argument(
@@ -96,7 +110,11 @@ def main():
             build(sources, args.raw, args.out)
             return
     data = Dataset(args.data)
-    if args.cmd == "export":
+    if args.cmd == "harbor":
+        from . import harbor
+
+        harbor.main(data, args)
+    elif args.cmd == "export":
         from .export import export
 
         export(data, args.out)

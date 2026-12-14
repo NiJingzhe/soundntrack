@@ -20,6 +20,29 @@ def rank(probs):
     return (np.argsort(-np.asarray(probs), kind="stable")[:3] + 1).tolist()
 
 
+def evaluate_turn(probabilities, sectors, answer):
+    """Shared by the local scorer and each standalone Harbor verifier."""
+    probs = validate(probabilities, len(sectors))
+    turns = rank(probs)
+    sector = sectors[turns[0] - 1]
+    mass = np.bincount(sectors, weights=probs, minlength=4)
+    target = answer["turn"] - 1
+    nll = -math.log(max(probs[target], 1e-15))
+    probs[target] -= 1
+    exact = turns[0] == answer["turn"]
+    right = sector == answer["sector"]
+    return dict(
+        top1=exact,
+        top3=answer["turn"] in turns,
+        sector=right,
+        joint=exact and right,
+        within_one=abs(turns[0] - answer["turn"]) <= 1,
+        nll=nll,
+        brier=float(probs @ probs),
+        sector_marginal=int(mass.argmax()) == answer["sector"],
+    )
+
+
 def score(data, predictions, ids):
     if not ids or len(set(ids)) != len(ids) or not predictions:
         raise ValueError("Expected nonempty predictions and unique selected IDs")
@@ -27,39 +50,19 @@ def score(data, predictions, ids):
         raise ValueError("Each prediction must include a string id")
     if len(predictions) != len(ids) or {p["id"] for p in predictions} != set(ids):
         raise ValueError("Expected exactly one prediction for each selected question")
-    names = ["top1", "top3", "sector", "joint", "within_one", "nll", "brier", "sector_marginal"]
     rows, years = {}, {}
     for p in predictions:
         ident = p["id"]
         if set(p) != {"id", "probabilities"}:
             raise ValueError(f"Expected id and probabilities for {ident}")
         image = data.questions[ident]["image"]
-        sectors = data.sectors[image]
-        a = data.answers[ident]
-        probs = validate(p["probabilities"], len(sectors))
-        turns = rank(probs)
-        sector = sectors[turns[0] - 1]
-        mass = np.bincount(sectors, weights=probs, minlength=4)
-        target = a["turn"] - 1
-        nll = -math.log(max(probs[target], 1e-15))
-        probs[target] -= 1
-        exact = turns[0] == a["turn"]
-        right = sector == a["sector"]
-        row = [
-            exact,
-            a["turn"] in turns,
-            right,
-            exact and right,
-            abs(turns[0] - a["turn"]) <= 1,
-            nll,
-            probs @ probs,
-            int(mass.argmax()) == a["sector"],
-        ]
+        metrics = evaluate_turn(p["probabilities"], data.sectors[image], data.answers[ident])
+        row = list(metrics.values())
         rows.setdefault(image, []).append(row)
         years.setdefault(str(data.years[ident]), []).append(row)
 
     def means(vals):
-        return dict(n=len(vals), **dict(zip(names, np.mean(vals, axis=0).round(6).tolist())))
+        return dict(n=len(vals), **dict(zip(metrics, np.mean(vals, axis=0).round(6).tolist())))
 
     return dict(
         **means(np.concatenate(list(rows.values()))),

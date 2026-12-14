@@ -8,6 +8,8 @@
 
 **v2 · 283 real onboard clips · 17 circuits · 31 drivers · 2023–2026.** The release draws from 81 recordings of practice, qualifying and races. Each WAV contains recorded engine sound. [Questions](data/v2/questions.jsonl) · [Answers, video URLs and timestamps](data/v2/pairs.jsonl) · [Drivers and teams](data/v2/coverage.json) · [Metrics](data/v2/metrics.json)
 
+[Run with Harbor and Codex](#harbor-and-codex) · [Try the baselines](#quick-start) · [Add a method](#add-a-method)
+
 ## Astra Medium vs. baselines
 
 **GPT-6.3 Astra (medium) identified the exact turn in 99 of 283 clips.** The correct turn made its top three in 180 clips. Its first choice placed the car in the correct timing sector 153 times.
@@ -75,6 +77,36 @@ from soundntrack.dataset import Dataset
 data = Dataset("data/v2")
 question = data.query(data.ids()[0])
 print(question.image, question.audio, question.prompt)
+```
+
+## Harbor and Codex
+
+Each [Harbor task](https://docs.harborframework.com/tasks/overview) contains one real recording and its map. **Codex** is the default harness. The agent gets ten minutes, medium reasoning and an English tip.
+
+> You may use tools to analyze the provided map and recording. Pay particular attention to racing physics.
+
+Use Linux or WSL with Docker and Compose. From the cloned repository, after installing the quick start dependencies, try the two-question oracle check. It uses the answer key to test the pipeline and needs no model credentials.
+
+```bash
+python -m pip install harbor==0.28.0
+python -m soundntrack harbor run --agent oracle --limit 2 --out runs/check
+```
+
+For model inference, configure `OPENAI_API_KEY` in the host environment and set `MODEL` to an API model you can use with Codex, in `openai/<model>` format. The full run makes 283 independent agent trials. Add `--limit 2` for a small pilot and use a fresh output directory each time.
+
+```bash
+python -m soundntrack harbor run --model "$MODEL" --out runs/codex
+python -m soundntrack score runs/codex/predictions.jsonl
+```
+
+The container provides `/app/map.png`, `/app/clip.wav`, Codex CLI and Python with NumPy, SciPy, SoundFile, Pillow, Matplotlib and OpenCV. Codex works with files through tools. The agent can reach the OpenAI API. Web search is disabled. A separate offline verifier reads `/logs/artifacts/answer.json` and scores validity, Turn Top-1, Turn Top-3 and sector. The local collector checks each reward and writes `predictions.jsonl` and `metrics.json` only for complete runs with one valid answer per question.
+
+To use another harness, export all 283 standalone tasks and pass the directory to [Harbor](https://docs.harborframework.com/agents/pre-integrated-agents). Score the resulting job with the same selection flags. Use `--year 2026` on export and score to select one season. Only the `environment/` directory belongs in the agent image. Keep `tests/` and `solution/` on the evaluator side.
+
+```bash
+python -m soundntrack harbor export --out runs/tasks
+harbor run -p runs/tasks -a codex -m "$MODEL" --ak reasoning_effort=medium --ak disable_web_search=true --max-retries 0 --jobs-dir runs --job-name custom
+python -m soundntrack harbor score --job runs/custom --out runs/rescored
 ```
 
 ## Independent evaluation

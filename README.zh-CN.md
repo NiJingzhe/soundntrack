@@ -8,6 +8,8 @@
 
 **v2 共 283 条真实录音，覆盖 17 条赛道、31 位车手和 2023–2026 四个赛季。** 录音取自 81 份练习赛、排位赛和正赛视频，全部使用实录声音。[题目](data/v2/questions.jsonl) · [答案、视频与时间戳](data/v2/pairs.jsonl) · [车手与车队](data/v2/coverage.json) · [评测结果](data/v2/metrics.json)
 
+[用 Harbor 和 Codex 跑题](#harbor-和-codex) · [试跑基线](#快速开始) · [接入新方法](#接入新方法)
+
 ## Astra Medium 与基线对比
 
 **GPT-6.3 Astra 在 medium 推理强度下，283 题中有 99 题准确猜中弯号。** 180 题的正确弯号进入前三，153 题的首选弯道落在正确计时段。
@@ -75,6 +77,36 @@ from soundntrack.dataset import Dataset
 data = Dataset("data/v2")
 question = data.query(data.ids()[0])
 print(question.image, question.audio, question.prompt)
+```
+
+## Harbor 和 Codex
+
+每个 [Harbor 任务](https://docs.harborframework.com/tasks/overview) 只给一张图和一段真实录音。默认用 **Codex**，推理强度为 medium，每题限时十分钟。英文提示鼓励模型使用工具，尤其要考虑赛车物理。
+
+> You may use tools to analyze the provided map and recording. Pay particular attention to racing physics.
+
+在装有 Docker 和 Compose 的 Linux 或 WSL 环境中，先按快速开始安装仓库依赖，再用两题标准答案检查整条流程。这一步不需要模型凭据。
+
+```bash
+python -m pip install harbor==0.28.0
+python -m soundntrack harbor run --agent oracle --limit 2 --out runs/check
+```
+
+实测时在宿主环境配置 `OPENAI_API_KEY`，把 `MODEL` 设成账号可通过 Codex 调用的模型名，格式为 `openai/<model>`。默认跑全部 283 题。可加 `--limit 2` 试跑两题，每次使用新的输出目录。
+
+```bash
+python -m soundntrack harbor run --model "$MODEL" --out runs/codex
+python -m soundntrack score runs/codex/predictions.jsonl
+```
+
+容器提供 `/app/map.png`、`/app/clip.wav`、Codex CLI 和 Python，预装 NumPy、SciPy、SoundFile、Pillow、Matplotlib、OpenCV。Codex 通过工具分析文件。容器只允许访问 OpenAI API，关闭网页搜索。独立的离线评分容器读取 `/logs/artifacts/answer.json`，检查格式并计算弯道 Top‑1、Top‑3 和计时段准确率。本地汇总器逐题复核，只有每道题恰好一份有效答案时才生成 `predictions.jsonl` 和 `metrics.json`。
+
+也可以将 283 个独立任务全部导出，直接交给 [Harbor](https://docs.harborframework.com/agents/pre-integrated-agents) 的其他 harness。下例用 Codex 展示原生命令。想单测一个赛季，在导出和汇总时都加上 `--year 2026`。构建模型环境时只使用 `environment/`，把 `tests/` 和 `solution/` 留在评测端。
+
+```bash
+python -m soundntrack harbor export --out runs/tasks
+harbor run -p runs/tasks -a codex -m "$MODEL" --ak reasoning_effort=medium --ak disable_web_search=true --max-retries 0 --jobs-dir runs --job-name custom
+python -m soundntrack harbor score --job runs/custom --out runs/rescored
 ```
 
 ## 逐题独立评测
