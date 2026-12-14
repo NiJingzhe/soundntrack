@@ -36,14 +36,18 @@
     <use xlink:href="#car" transform="translate(793 47) scale(.75)"/>
 <text x="119" y="64" font-size="39" text-anchor="start" fill="#fbf8ec" font-style="italic">BY SEASON</text>
 <text x="1197" y="57" font-size="24" text-anchor="end" fill="#b9cbe0">ASTRA VALUES SHOWN</text>
-<path d="M63 148l7-24h30l-7 24Z" fill="#ccff41"/>
-<text x="112" y="145" font-size="25" text-anchor="start" fill="#ccff41">GPT-6.3 Astra · Medium</text>
-<path d="M492 148l7-24h30l-7 24Z" fill="#81dafa"/>
-<text x="541" y="145" font-size="25" text-anchor="start" fill="#fbf8ec">Vector</text>
-<path d="M723 148l7-24h30l-7 24Z" fill="#ff7455"/>
-<text x="772" y="145" font-size="25" text-anchor="start" fill="#fbf8ec">PNG</text>
-<path d="M931 148l7-24h30l-7 24Z" fill="#96a7c2"/>
-<text x="980" y="145" font-size="25" text-anchor="start" fill="#fbf8ec">Random</text>
+<path d="M63 136l7-24h30l-7 24Z" fill="#ccff41"/>
+<text x="112" y="133" font-size="25" text-anchor="start" fill="#ccff41">GPT-6.3 Astra · Medium</text>
+<text x="112" y="159" font-size="19" text-anchor="start" fill="#b9cbe0">Audio + map image</text>
+<path d="M464 136l7-24h30l-7 24Z" fill="#81dafa"/>
+<text x="513" y="133" font-size="25" text-anchor="start" fill="#fbf8ec">Vector</text>
+<text x="513" y="159" font-size="19" text-anchor="start" fill="#b9cbe0">Audio + track XY</text>
+<path d="M742 136l7-24h30l-7 24Z" fill="#ff7455"/>
+<text x="791" y="133" font-size="25" text-anchor="start" fill="#fbf8ec">PNG</text>
+<text x="791" y="159" font-size="19" text-anchor="start" fill="#b9cbe0">Audio + pixels</text>
+<path d="M1002 136l7-24h30l-7 24Z" fill="#96a7c2"/>
+<text x="1051" y="133" font-size="25" text-anchor="start" fill="#fbf8ec">Random</text>
+<text x="1051" y="159" font-size="19" text-anchor="start" fill="#b9cbe0">Random order</text>
 <text x="257" y="203" font-size="28" text-anchor="middle" fill="#fbf8ec" font-style="italic">TURN TOP-1</text>
 <text x="633" y="203" font-size="28" text-anchor="middle" fill="#fbf8ec" font-style="italic">TURN TOP-3</text>
 <text x="1009" y="203" font-size="28" text-anchor="middle" fill="#fbf8ec" font-style="italic">SECTOR</text>

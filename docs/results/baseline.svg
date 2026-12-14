@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1240" height="941" viewBox="0 0 1240 941" role="img" aria-labelledby="title desc">
+  <title id="title">Sound &amp; Track · PNG &amp; VECTOR</title>
+  <desc id="desc">Trees predict speed from audio. The map provides a speed curve per turn.</desc>
+  <defs>
+    <pattern id="checks" width="18" height="18" patternUnits="userSpaceOnUse">
+      <path fill="#f8f6e9" d="M0 0h9v9H0zm9 9h9v9H9z"/>
+    </pattern>
+    <g id="tire">
+      <rect width="36" height="19" rx="6" fill="#0a0e1a" stroke="#0a0e1a" stroke-width="2"/>
+      <path d="M6 4h23M6 15h23" stroke="#414d61" stroke-width="2.5"/>
+    </g><g id="car">
+      <path d="M-50-31L-16 0L-50 31M48-28L20 0L48 28M36-29V29" fill="none" stroke="#151b28" stroke-width="5"/>
+      <use xlink:href="#tire" x="-63" y="-41"/><use xlink:href="#tire" x="-63" y="22"/>
+      <use xlink:href="#tire" x="22" y="-40"/><use xlink:href="#tire" x="22" y="21"/>
+      <path d="M-75-21H-35Q-23-27 1-22L16-11L72-6V6L16 11L1 22Q-23 27-35 21H-75Z" fill="#ff5038" stroke="#0a101c" stroke-width="3"/>
+      <path d="M-63 0H68" stroke="#ffdfba" stroke-width="5"/>
+      <path d="M-80-29H-64V29H-80ZM64-34L81-36L78 0L81 36L64 34Z" fill="#ff573e" stroke="#0a101c" stroke-width="3"/>
+      <path d="M-76-22V22M72-30V-13M72 30V13" stroke="#fff2db" stroke-width="4"/>
+      <ellipse rx="20" ry="12" fill="#141c29"/>
+      <circle cx="-4" r="9" fill="#ccff41"/><path d="M0-7Q7 0 0 7" stroke="#172235" stroke-width="4" fill="none"/>
+    </g>
+    <pattern id="grid" patternUnits="userSpaceOnUse" width="40" height="40">
+      <path d="M0 40V0H40" stroke="#1d293e" fill="none"/><circle r="1.5" fill="#344058"/>
+    </pattern>
+    <clipPath id="frame"><rect width="1240" height="941" rx="25"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)" font-family="Arial, Helvetica, Microsoft YaHei, PingFang SC, sans-serif" font-weight="700">
+    <path fill="#101727" d="M0 0h1240v941H0z"/>
+    <path fill="url(#grid)" d="M0 0h1240v941H0z"/>
+    <path d="M0 0H1240V96H0Z" fill="#172338"/>
+    <path d="M0 91H1240" stroke="#40516a" stroke-width="3"/>
+    <path d="M0 91H327" stroke="#ff593c" stroke-width="7" stroke-dasharray="18 8"/>
+    <g transform="translate(47 32) skewX(-12)"><rect width="54" height="36" fill="url(#checks)"/></g>
+    <path d="M540 48h32l9-10 10 21 12-32 11 43 12-59 11 70 12-50 12 28 11-16 12 5h56" stroke="#ccff41" stroke-linejoin="round" fill="none" stroke-width="4"/>
+    <path d="M699 32h45M687 64h59" stroke="#7b933f" stroke-width="3"/>
+    <use xlink:href="#car" transform="translate(793 47) scale(.75)"/>
+<text x="119" y="64" font-size="39" text-anchor="start" fill="#fbf8ec" font-style="italic">PNG &amp; VECTOR</text>
+<text x="1197" y="57" font-size="24" text-anchor="end" fill="#b9cbe0">SPEED ESTIMATION</text>
+<text x="48" y="141" font-size="28" text-anchor="start" fill="#fbf8ec">01   TRAIN ON OTHER CIRCUITS</text>
+<text x="1193" y="141" font-size="22" text-anchor="end" fill="#b9cbe0">Known turn → one target curve</text>
+<rect x="48" y="166" width="290" height="85" rx="11" fill="#19283f" stroke="#3c4d68" stroke-width="2"/>
+<text x="193" y="200" font-size="24" text-anchor="middle" fill="#ccff41">Training audio</text>
+<text x="193" y="231" font-size="20" text-anchor="middle" fill="#fbf8ec">6 seconds</text>
+<rect x="408" y="166" width="396" height="85" rx="11" fill="#19283f" stroke="#3c4d68" stroke-width="2"/>
+<text x="606" y="200" font-size="24" text-anchor="middle" fill="#ccff41">X   /   540 audio features</text>
+<text x="606" y="231" font-size="20" text-anchor="middle" fill="#fbf8ec">Band energy and pitch</text>
+<rect x="48" y="276" width="290" height="85" rx="11" fill="#19283f" stroke="#3c4d68" stroke-width="2"/>
+<text x="193" y="310" font-size="24" text-anchor="middle" fill="#81dafa">Map + turn label</text>
+<text x="193" y="341" font-size="20" text-anchor="middle" fill="#fbf8ec">PNG or Vector</text>
+<rect x="408" y="276" width="396" height="85" rx="11" fill="#19283f" stroke="#3c4d68" stroke-width="2"/>
+<text x="606" y="310" font-size="24" text-anchor="middle" fill="#81dafa">y   /   31 simulated speeds</text>
+<text x="606" y="341" font-size="20" text-anchor="middle" fill="#fbf8ec">Physics model at the labeled turn</text>
+<path d="M348 208h46m-12-10 12 10-12 10" stroke="#ccff41" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<path d="M348 318h46m-12-10 12 10-12 10" stroke="#81dafa" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<path d="M815 208H842V263" fill="none" stroke="#ccff41" stroke-width="4"/>
+<path d="M815 318H842V263" fill="none" stroke="#81dafa" stroke-width="4"/>
+<path d="M842 263h46m-12-10 12 10-12 10" stroke="#fbf8ec" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<rect x="898" y="221" width="294" height="85" rx="11" fill="#19283f" stroke="#3c4d68" stroke-width="2"/>
+<text x="1045" y="255" font-size="24" text-anchor="middle" fill="#ffcc76">Fit 220 trees</text>
+<text x="1045" y="286" font-size="20" text-anchor="middle" fill="#fbf8ec">ExtraTrees   X → y</text>
+<path d="M48 391h1144" stroke="#485975" stroke-width="2"/>
+<text x="48" y="438" font-size="28" text-anchor="start" fill="#fbf8ec">02   TEST ON A NEW CIRCUIT</text>
+<text x="1193" y="438" font-size="22" text-anchor="end" fill="#b9cbe0">Unknown turn → compare every candidate</text>
+<rect x="48" y="462" width="290" height="85" rx="11" fill="#19283f" stroke="#3c4d68" stroke-width="2"/>
+<text x="193" y="496" font-size="24" text-anchor="middle" fill="#ccff41">New audio</text>
+<text x="193" y="527" font-size="20" text-anchor="middle" fill="#fbf8ec">540 features</text>
+<rect x="408" y="462" width="396" height="85" rx="11" fill="#19283f" stroke="#3c4d68" stroke-width="2"/>
+<text x="606" y="496" font-size="24" text-anchor="middle" fill="#ccff41">Fitted trees</text>
+<text x="606" y="527" font-size="20" text-anchor="middle" fill="#fbf8ec">Predict one 31-point speed curve</text>
+<rect x="48" y="572" width="290" height="85" rx="11" fill="#19283f" stroke="#3c4d68" stroke-width="2"/>
+<text x="193" y="606" font-size="24" text-anchor="middle" fill="#81dafa">New map</text>
+<text x="193" y="637" font-size="20" text-anchor="middle" fill="#fbf8ec">Pixels or coordinates</text>
+<rect x="408" y="572" width="396" height="85" rx="11" fill="#19283f" stroke="#3c4d68" stroke-width="2"/>
+<text x="606" y="606" font-size="24" text-anchor="middle" fill="#81dafa">Physics model</text>
+<text x="606" y="637" font-size="20" text-anchor="middle" fill="#fbf8ec">Simulate a curve for each turn</text>
+<path d="M348 504h46m-12-10 12 10-12 10" stroke="#ccff41" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<path d="M348 614h46m-12-10 12 10-12 10" stroke="#81dafa" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<path d="M815 504H842V559" fill="none" stroke="#ccff41" stroke-width="4"/>
+<path d="M815 614H842V559" fill="none" stroke="#81dafa" stroke-width="4"/>
+<path d="M842 559h46m-12-10 12 10-12 10" stroke="#fbf8ec" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<rect x="898" y="517" width="294" height="85" rx="11" fill="#19283f" stroke="#3c4d68" stroke-width="2"/>
+<text x="1045" y="551" font-size="24" text-anchor="middle" fill="#ffcc76">Match curves</text>
+<text x="1045" y="582" font-size="20" text-anchor="middle" fill="#fbf8ec">Errors → probabilities</text>
+<path d="M0 689h1240v252H0Z" fill="#172338"/>
+<text x="48" y="731" font-size="24" text-anchor="start" fill="#fbf8ec">03   PNG EXAMPLE</text>
+<path d="M310 724h27" stroke="#ccff41" stroke-width="5"/>
+<text x="348" y="731" font-size="20" text-anchor="start" fill="#ccff41">Audio</text>
+<path d="M475 724h27" stroke="#ff7455" stroke-width="5"/>
+<text x="513" y="731" font-size="20" text-anchor="start" fill="#ff7455">T7</text>
+<path d="M575 724h27" stroke="#81dafa" stroke-width="5"/>
+<text x="613" y="731" font-size="20" text-anchor="start" fill="#81dafa">T9</text>
+<text x="703" y="731" font-size="24" text-anchor="start" fill="#fbf8ec">Highest probabilities</text>
+<text x="121" y="872" font-size="18" text-anchor="end" fill="#b9cbe0">40 m/s</text>
+<path d="M136 865.0h507" stroke="#41516c" stroke-width="2"/>
+<text x="121" y="822" font-size="18" text-anchor="end" fill="#b9cbe0">60 m/s</text>
+<path d="M136 815.0h507" stroke="#41516c" stroke-width="2"/>
+<text x="121" y="772" font-size="18" text-anchor="end" fill="#b9cbe0">80 m/s</text>
+<path d="M136 765.0h507" stroke="#41516c" stroke-width="2"/>
+<path d="M389 750v140" stroke="#9bacc4" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="136" y="917" font-size="19" text-anchor="middle" fill="#b9cbe0">0 s</text>
+<text x="389" y="917" font-size="19" text-anchor="middle" fill="#b9cbe0">3 s</text>
+<text x="643" y="917" font-size="19" text-anchor="middle" fill="#b9cbe0">6 s</text>
+<polyline points="136.0,808.2 152.9,804.7 169.8,801.2 186.7,797.9 203.6,794.8 220.5,791.7 237.4,796.1 254.3,814.8 271.2,831.8 288.1,847.5 305.0,862.0 321.9,870.5 338.8,870.4 355.7,867.4 372.6,867.0 389.5,864.9 406.4,859.7 423.3,854.6 440.2,849.7 457.1,844.8 474.0,840.1 490.9,835.5 507.8,831.0 524.7,826.7 541.6,822.5 558.5,818.5 575.4,814.6 592.3,810.8 609.2,807.2 626.1,803.7 643.0,800.3" fill="none" stroke="#ff7455" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="136.0,759.7 152.9,758.2 169.8,756.7 186.7,755.4 203.6,754.1 220.5,752.8 237.4,751.7 254.3,750.5 271.2,771.2 288.1,792.4 305.0,811.5 321.9,828.7 338.8,833.2 355.7,841.7 372.6,851.3 389.5,847.0 406.4,842.2 423.3,837.6 440.2,835.3 457.1,839.9 474.0,841.6 490.9,836.9 507.8,832.4 524.7,828.1 541.6,823.9 558.5,819.8 575.4,815.8 592.3,812.0 609.2,810.8 626.1,827.1 643.0,843.1" fill="none" stroke="#81dafa" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="136.0,812.5 152.9,813.1 169.8,813.4 186.7,814.6 203.6,815.9 220.5,817.2 237.4,818.5 254.3,821.5 271.2,825.8 288.1,830.4 305.0,835.8 321.9,841.0 338.8,845.3 355.7,849.9 372.6,854.4 389.5,856.6 406.4,855.9 423.3,854.2 440.2,851.0 457.1,847.6 474.0,844.2 490.9,841.5 507.8,840.1 524.7,838.3 541.6,836.7 558.5,835.9 575.4,835.6 592.3,836.0 609.2,834.9 626.1,833.1 643.0,831.1" fill="none" stroke="#ccff41" stroke-width="4" stroke-linejoin="round"/>
+<text x="703" y="781" font-size="22" text-anchor="start" fill="#fbf8ec">T7</text>
+<path d="M770 760h307v25H770Z" fill="#314361"/><path d="M770 760h268.6v25H770Z" fill="#ff7455"/>
+<text x="1193" y="781" font-size="22" text-anchor="end" fill="#fbf8ec">17.50%</text>
+<text x="703" y="833" font-size="22" text-anchor="start" fill="#fbf8ec">T10</text>
+<path d="M770 812h307v25H770Z" fill="#314361"/><path d="M770 812h255.9v25H770Z" fill="#ff7455"/>
+<text x="1193" y="833" font-size="22" text-anchor="end" fill="#fbf8ec">16.67%</text>
+<text x="703" y="885" font-size="22" text-anchor="start" fill="#fbf8ec">T6</text>
+<path d="M770 864h307v25H770Z" fill="#314361"/><path d="M770 864h211.0v25H770Z" fill="#ff7455"/>
+<text x="1193" y="885" font-size="22" text-anchor="end" fill="#fbf8ec">13.74%</text>
+</g>
+</svg>

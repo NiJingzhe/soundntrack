@@ -12,20 +12,46 @@
 
 **GPT-6.3 Astra (medium) identified the exact turn in 99 of 283 clips.** The correct turn made its top three in 180 clips. Its first choice placed the car in the correct timing sector 153 times.
 
+The **PNG** baseline traces the circuit from the image. **Vector** reads the track coordinates directly. Both use the same audio model, so comparing them shows how much the map-reading step matters.
+
 ![All 283 clips. Astra Medium leads Vector, PNG and Random with 34.98% turn Top-1, 63.60% Top-3, 54.06% sector accuracy, 1.975 NLL and 0.799 Brier.](docs/results/overall.svg)
 
-Astra received the map, the original WAV and the English prompt in a fresh context for every question. It returned a probability for every turn. Grouping those probabilities by sector raised sector accuracy to **57.60%**. The chart uses the sector of the top-ranked turn.
+The vertical bars show accuracy. Higher is better. The horizontal bars score the probabilities. **NLL** penalizes assigning little probability to the true turn. **Brier** adds up the squared errors across all turns. Lower is better for both. Compare methods within each metric, since the two scales differ.
+
+The chart uses the sector of the top-ranked turn. Adding the probabilities of all turns in each sector raised Astra’s sector accuracy to **57.60%**.
+
+**Why a second chart?** Reference uses labeled 2023 clips to predict 2024 turns. Only 70 of the 283 questions are from 2024, so the comparison below scores all five methods on those same 70 clips.
 
 <details>
 <summary>Compare all five methods on the same 70 clips from 2024</summary>
 
 ![2024 only. Astra and Vector tie at 34.29% Top-1. Reference scores 22.86% Top-1, 38.57% Top-3 and 38.57% sector accuracy.](docs/results/reference.svg)
 
-Reference uses labeled 2023 recordings from the same circuit, with a uniform fallback for four missing circuits. Its test set covers only 2024, so this comparison uses the 2024 results for every method.
+Four circuits lacked 2023 examples. Reference assigned each turn equal probability on those circuits.
 
 </details>
 
-[Season trends](#results-by-season) · [Astra run and scores](docs/results/astra-medium.json) · [Baseline scores](data/v2/metrics.json)
+[Astra inputs and output](#astra-inputs-and-output) · [How the baselines work](#how-the-baselines-work) · [Season trends](#results-by-season) · [Astra scores](docs/results/astra-medium.json) · [Baseline scores](data/v2/metrics.json)
+
+## Astra inputs and output
+
+Try this [six-second WAV](data/v2/audio/22eaf969b278e3f2.wav) with its [ten-turn PNG](data/v2/maps/19.png). Each Astra call receives the image, the audio itself and the [English prompt](soundntrack/dataset.py) in a fresh context. The waveform below marks 3.00 seconds for the reader. Astra gets no telemetry, answer choices beyond the map, or earlier laps.
+
+![One Astra Medium example. The English prompt asks which turn the car passes at 3.00 seconds. The model assigns all ten turns probabilities, with T9 highest at 73.5%.](docs/results/astra.svg)
+
+Return **one JSON object** containing only `probabilities`. Include one number in [0, 1] per numbered turn, in order from T1 to TN, summing to 1. The controller adds the question ID. The scorer derives the ranked turns and timing sector. In this example the ninth number, 0.735, makes **T9** the top prediction. The [recorded answer](data/v2/pairs.jsonl) is T9.
+
+## How the baselines work
+
+**Only audio features enter the regression trees.** The map supplies a training target for the labeled turn and a set of candidate curves at test time.
+
+![Training and inference for PNG and Vector. The trees map 540 audio features to a 31-point speed curve. On a held-out track the model compares this curve with every simulated turn.](docs/results/baseline.svg)
+
+1. **Read the circuit.** [PNG](methods/png/pixels.py) identifies numbered markers, follows the colored track and converts pixels to meters using the scale bar. [Vector](methods/vector/) reads the underlying coordinates and marker positions. Both use curvature, grip, braking and acceleration limits to [simulate speed](methods/_physics.py) around each turn. These curves contain no measured lap speeds.
+2. **Train on other circuits.** Split each [recording](methods/_features.py) into twelve half-second windows. Summarize frequency-band energy and pitch to get 540 features. The labeled turn selects a target curve of 31 speeds spaced 0.2 seconds apart. Each tree splits on audio features and stores the average target curve at each leaf. ExtraTrees averages the predictions of 220 regression trees.
+3. **Match a new recording.** Compare the predicted curve with every candidate using speed, speed relative to the mean and changes between samples. Smaller errors get more probability through softmax. On the same example, PNG favors **T7 (17.50%)** over the true **T9 (10.31%)**. The figure shows two curves for clarity. All ten were scored. [Example data](docs/results/example.json)
+
+[Random](methods/random/) gives a seeded random ordering with nearly uniform probabilities. [Reference](methods/reference/) compares the test clip’s spectrum with labeled recordings from the same circuit in the earlier season. It keeps the best similarity for each turn. The baseline probabilities are uncalibrated.
 
 ## Quick start
 
@@ -65,9 +91,7 @@ The blind runner shuffles the items. For each one it starts the adapter in a fre
 
 The offline scorer expects exactly one JSONL row per selected ID with fields `id` and `probabilities`. Use `--year 2026` on both blind and score to select only that year. Top‑1 and Top‑3 rank probabilities, breaking ties by smaller turn number. Sector uses the top turn. `sector_marginal` instead sums probabilities within each sector. NLL averages −ln(max(p_true, 1e−15)). Brier averages the sum of squared errors over all turns against the one-hot target. Lower is better for both losses.
 
-## Baselines
-
-PNG learns speed profiles from audio and compares them with geometry traced from pixels. Vector receives untimed geometry directly. Random uses a seeded, nearly uniform distribution with random ordering. These three hold out a whole circuit per fold. The baseline probabilities are heuristic and uncalibrated.
+## Add a method
 
 To add a method, copy [the template](methods/_template/) to `methods/my_method/`, implement `fit(train)` and `predict(query)`, then run `python -m soundntrack run --method my_method`. Return `Prediction(probabilities=values)` or `Prediction.from_scores(logits)`. The in-process runner is for trusted baselines and reuses the fitted model per fold. Use `blind` for external inference.
 

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1240" height="811" viewBox="0 0 1240 811" role="img" aria-labelledby="title desc">
-  <title id="title">Sound &amp; Track · 2024 COMPARISON</title>
+  <title id="title">Sound &amp; Track · 2024 SUBSET</title>
   <desc id="desc">Turn Top-1, Turn Top-3 and sector accuracy. Lime indicates Astra Medium.</desc>
   <defs>
     <pattern id="checks" width="18" height="18" patternUnits="userSpaceOnUse">
@@ -34,18 +34,23 @@
     <path d="M540 48h32l9-10 10 21 12-32 11 43 12-59 11 70 12-50 12 28 11-16 12 5h56" stroke="#ccff41" stroke-linejoin="round" fill="none" stroke-width="4"/>
     <path d="M699 32h45M687 64h59" stroke="#7b933f" stroke-width="3"/>
     <use xlink:href="#car" transform="translate(793 47) scale(.75)"/>
-<text x="119" y="64" font-size="39" text-anchor="start" fill="#fbf8ec" font-style="italic">2024 COMPARISON</text>
-<text x="1197" y="57" font-size="24" text-anchor="end" fill="#b9cbe0">70 CLIPS   /   2024</text>
-<path d="M46 148l7-24h30l-7 24Z" fill="#ccff41"/>
-<text x="95" y="145" font-size="25" text-anchor="start" fill="#ccff41">GPT-6.3 Astra · Medium</text>
-<path d="M415 148l7-24h30l-7 24Z" fill="#81dafa"/>
-<text x="464" y="145" font-size="25" text-anchor="start" fill="#fbf8ec">Vector</text>
-<path d="M599 148l7-24h30l-7 24Z" fill="#ff7455"/>
-<text x="648" y="145" font-size="25" text-anchor="start" fill="#fbf8ec">PNG</text>
-<path d="M748 148l7-24h30l-7 24Z" fill="#96a7c2"/>
-<text x="797" y="145" font-size="25" text-anchor="start" fill="#fbf8ec">Random</text>
-<path d="M952 148l7-24h30l-7 24Z" fill="#ffcc76"/>
-<text x="1001" y="145" font-size="25" text-anchor="start" fill="#fbf8ec">Reference</text>
+<text x="119" y="64" font-size="39" text-anchor="start" fill="#fbf8ec" font-style="italic">2024 SUBSET</text>
+<text x="1197" y="57" font-size="24" text-anchor="end" fill="#b9cbe0">70 OF 283 CLIPS</text>
+<path d="M38 136l7-24h30l-7 24Z" fill="#ccff41"/>
+<text x="87" y="133" font-size="25" text-anchor="start" fill="#ccff41">GPT-6.3 Astra · Medium</text>
+<text x="87" y="159" font-size="19" text-anchor="start" fill="#b9cbe0">Audio + map image</text>
+<path d="M391 136l7-24h30l-7 24Z" fill="#81dafa"/>
+<text x="440" y="133" font-size="25" text-anchor="start" fill="#fbf8ec">Vector</text>
+<text x="440" y="159" font-size="19" text-anchor="start" fill="#b9cbe0">Audio + track XY</text>
+<path d="M622 136l7-24h30l-7 24Z" fill="#ff7455"/>
+<text x="671" y="133" font-size="25" text-anchor="start" fill="#fbf8ec">PNG</text>
+<text x="671" y="159" font-size="19" text-anchor="start" fill="#b9cbe0">Audio + pixels</text>
+<path d="M826 136l7-24h30l-7 24Z" fill="#96a7c2"/>
+<text x="875" y="133" font-size="25" text-anchor="start" fill="#fbf8ec">Random</text>
+<text x="875" y="159" font-size="19" text-anchor="start" fill="#b9cbe0">Random order</text>
+<path d="M1016 136l7-24h30l-7 24Z" fill="#ffcc76"/>
+<text x="1065" y="133" font-size="25" text-anchor="start" fill="#fbf8ec">Reference</text>
+<text x="1065" y="159" font-size="19" text-anchor="start" fill="#b9cbe0">2023 clips</text>
 <text x="257" y="203" font-size="28" text-anchor="middle" fill="#fbf8ec" font-style="italic">TURN TOP-1</text>
 <text x="633" y="203" font-size="28" text-anchor="middle" fill="#fbf8ec" font-style="italic">TURN TOP-3</text>
 <text x="1009" y="203" font-size="28" text-anchor="middle" fill="#fbf8ec" font-style="italic">SECTOR</text>
@@ -102,6 +107,7 @@
 <path fill="#152136" d="M0 494h1240v317H0z"/>
 <path d="M620 518V787" stroke="#394b67" stroke-width="2"/>
 <text x="48" y="539" font-size="28" text-anchor="start" fill="#fbf8ec" font-style="italic">NLL</text>
+<text x="124" y="538" font-size="20" text-anchor="start" fill="#fbf8ec">Log loss</text>
 <text x="572" y="538" font-size="20" text-anchor="end" fill="#b9cbe0">LOWER IS BETTER</text>
 <path fill="#293954" d="M48 560h414v31H48z"/>
 <path fill="#ccff41" d="M48 560h269.73l-9 31H48z"/>
@@ -124,6 +130,7 @@
 <text x="60" y="755" font-size="21" text-anchor="start" fill="#101727">Reference</text>
 <text x="572" y="756" font-size="24" text-anchor="end" fill="#ffcc76">2.859</text>
 <text x="664" y="539" font-size="28" text-anchor="start" fill="#fbf8ec" font-style="italic">BRIER</text>
+<text x="772" y="538" font-size="20" text-anchor="start" fill="#fbf8ec">Squared error</text>
 <text x="1188" y="538" font-size="20" text-anchor="end" fill="#b9cbe0">LOWER IS BETTER</text>
 <path fill="#293954" d="M664 560h414v31H664z"/>
 <path fill="#ccff41" d="M664 560h342.02l-9 31H664z"/>
