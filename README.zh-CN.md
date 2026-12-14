@@ -10,7 +10,22 @@
 
 [用 Harbor 和 Codex 跑题](#harbor-和-codex) · [试跑基线](#快速开始) · [接入新方法](#接入新方法)
 
-## Astra Medium 与基线对比
+## GPT-6.3 Astra 用工具能多答对多少题？
+
+**同样的 283 题，Astra Medium 直接答对 99 题，开放 Python 并加上赛车物理提示后答对 182 题。** 17 条赛道的 Top‑1 都有提升。逐题看，有 103 题从错变对，20 题从对变错。正确弯号排进前三的从 180 题增至 253 题，计时段答对的从 153 题增至 209 题。
+
+![同一批题，弯道 Top‑1 从 34.98% 升到 64.31%，Top‑3 从 63.60% 升到 89.40%，计时段从 54.06% 升到 73.85%。](docs/results/paired.zh-CN.svg)
+
+两轮都用原生 Codex 子代理，每题独立上下文，模型、medium 推理强度、PNG 和原生 WAV 输入相同。直接作答组允许用算术归一化概率。第二轮增加了[英文物理提示](#harbor-和-codex)和本地 Python 分析，283 题都用到了 Python，共成功调用 434 次。两项改动同时发生，结果只能说明组合效果。图中的 95% 区间按整条赛道重采样 20,000 次，反映这批公开赛道之间的差异。
+
+这两轮实测在原生子代理中完成，各题使用独立目录，文件访问范围由指令约束。下方 Harbor 方案使用 Docker 隔离，由工具读取文件。[实验记录](docs/results/astra-agentic.json) · [逐题调用次数](docs/results/astra-tools.jsonl) · [直接作答的概率](docs/results/astra-medium.jsonl) · [工具组的概率](docs/results/astra-agentic.jsonl)
+
+```bash
+python -m soundntrack score docs/results/astra-agentic.jsonl
+python -m soundntrack compare docs/results/astra-medium.jsonl docs/results/astra-agentic.jsonl
+```
+
+## Astra Medium 直接作答与基线对比
 
 **GPT-6.3 Astra 在 medium 推理强度下，283 题中有 99 题准确猜中弯号。** 180 题的正确弯号进入前三，153 题的首选弯道落在正确计时段。
 
@@ -80,6 +95,10 @@ print(question.image, question.audio, question.prompt)
 ```
 
 ## Harbor 和 Codex
+
+[下载全部 283 个 Harbor 任务](https://github.com/NiJingzhe/soundntrack/releases/download/harbor-v2/soundntrack-v2-harbor.zip) · [发行说明与 SHA-256](https://github.com/NiJingzhe/soundntrack/releases/tag/harbor-v2)
+
+解压后得到 `tasks/`，可直接用于 `harbor run -p tasks`。下面的命令可从仓库生成同样的任务。
 
 每个 [Harbor 任务](https://docs.harborframework.com/tasks/overview) 只给一张图和一段真实录音。默认用 **Codex**，推理强度为 medium，每题限时十分钟。英文提示鼓励模型使用工具，尤其要考虑赛车物理。
 

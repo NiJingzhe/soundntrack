@@ -53,6 +53,10 @@ def parse():
     s = dataset("score", "evaluate a JSONL file without retraining")
     s.add_argument("predictions", type=Path)
     s.add_argument("--year", type=int, help="score just this year (default all years)")
+    compare = dataset("compare", "paired change from first to second on the same questions")
+    compare.add_argument("first", type=Path)
+    compare.add_argument("second", type=Path)
+    compare.add_argument("--year", type=int)
     one = dataset(
         "blind", "call an adapter in a fresh directory and process per question", "data/v2"
     )
@@ -136,6 +140,11 @@ def main():
         print(json.dumps(blind(data, args.out, args.adapter, args.year, args.timeout), indent=2))
     elif args.cmd == "score":
         print(json.dumps(score(data, read(args.predictions), data.ids(args.year)), indent=2))
+    elif args.cmd == "compare":
+        from .compare import compare
+
+        result = compare(data, read(args.first), read(args.second), data.ids(args.year))
+        print(json.dumps(result, indent=2))
     elif args.cmd == "preview":
         from .preview import preview
 

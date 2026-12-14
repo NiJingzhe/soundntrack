@@ -1,0 +1,315 @@
+{
+  "config": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "medium",
+    "dataset": "data/v2",
+    "questions_sha256": "d060005a420e12b56789dc4337ebe0d3fd284215bfc9d8d58bb40a060852852b",
+    "pairs_sha256": "5569d1edc4e4a3dba511bc71944f88635af91d76d97afbb91704978d7ded2748",
+    "prediction_sha256": "cf922c8b024b288cbcf2bea9ae9936169e9b6000f96d4dbb54819793f9dc883a",
+    "prompt": "Using only the circuit map and this six-second onboard recording, estimate which numbered turn the car passes at 3.00 seconds. Treat this question independently. Return a probability for every numbered turn on the map, in order from T1 to TN. Each probability must be between 0 and 1 and their sum must be 1. Return only a JSON object of the form {\"probabilities\":[p1,...,pN]} with numeric values.",
+    "seed": 653279,
+    "inputs": [
+      "map.png",
+      "clip.wav"
+    ],
+    "inference": "Fresh native Codex subagent per question with fork_turns=none. Native image and audio inputs plus optional local Python analysis. Independent folders. File and network restrictions by instruction. No reference clips. No enforced time limit per question.",
+    "output": "All turn probabilities in order. JS arithmetic allowed to normalize. Format validation before write-once recording.",
+    "ranking": "Probability descending, then turn number ascending. Sector taken from top-ranked turn.",
+    "public_dataset": true,
+    "tip": "You may use tools to analyze the provided map and recording. Pay particular attention to racing physics.",
+    "usage_sha256": "70dddebcc95fd064043279fbfb348a851a21476345fad39d7ddc54d1618a3154",
+    "analysis": "Only calls to the Python analysis helper count. Delivery, submission and JS arithmetic are excluded."
+  },
+  "usage": {
+    "items_with_calls": 283,
+    "items_with_success": 283,
+    "calls": 434,
+    "successful": 434
+  },
+  "comparison": {
+    "n": 283,
+    "circuits": 17,
+    "resamples": 20000,
+    "seed": 653279,
+    "top1": {
+      "first": 99,
+      "second": 182,
+      "gained": 103,
+      "lost": 20,
+      "delta_pp": 29.3286,
+      "ci95_pp": [
+        23.6556,
+        36.2596
+      ]
+    },
+    "top3": {
+      "first": 180,
+      "second": 253,
+      "gained": 84,
+      "lost": 11,
+      "delta_pp": 25.7951,
+      "ci95_pp": [
+        19.9311,
+        31.3335
+      ]
+    },
+    "sector": {
+      "first": 153,
+      "second": 209,
+      "gained": 87,
+      "lost": 31,
+      "delta_pp": 19.788,
+      "ci95_pp": [
+        12.1309,
+        28.0142
+      ]
+    }
+  },
+  "metrics": {
+    "n": 283,
+    "top1": 0.64311,
+    "top3": 0.893993,
+    "sector": 0.738516,
+    "joint": 0.64311,
+    "within_one": 0.671378,
+    "nll": 1.181395,
+    "brier": 0.535199,
+    "sector_marginal": 0.75265,
+    "macro_top1": 0.668258,
+    "per_circuit": {
+      "maps/10.png": {
+        "n": 20,
+        "top1": 0.65,
+        "top3": 0.85,
+        "sector": 0.65,
+        "joint": 0.65,
+        "within_one": 0.65,
+        "nll": 1.204897,
+        "brier": 0.550682,
+        "sector_marginal": 0.65
+      },
+      "maps/14.png": {
+        "n": 23,
+        "top1": 0.521739,
+        "top3": 0.956522,
+        "sector": 0.565217,
+        "joint": 0.521739,
+        "within_one": 0.521739,
+        "nll": 1.355314,
+        "brier": 0.660644,
+        "sector_marginal": 0.652174
+      },
+      "maps/15.png": {
+        "n": 24,
+        "top1": 0.625,
+        "top3": 0.875,
+        "sector": 0.708333,
+        "joint": 0.625,
+        "within_one": 0.666667,
+        "nll": 1.019559,
+        "brier": 0.455031,
+        "sector_marginal": 0.708333
+      },
+      "maps/150.png": {
+        "n": 18,
+        "top1": 0.388889,
+        "top3": 0.777778,
+        "sector": 0.555556,
+        "joint": 0.388889,
+        "within_one": 0.388889,
+        "nll": 1.807572,
+        "brier": 0.849955,
+        "sector_marginal": 0.666667
+      },
+      "maps/151.png": {
+        "n": 13,
+        "top1": 0.769231,
+        "top3": 1.0,
+        "sector": 0.769231,
+        "joint": 0.769231,
+        "within_one": 0.769231,
+        "nll": 0.74325,
+        "brier": 0.372584,
+        "sector_marginal": 0.769231
+      },
+      "maps/152.png": {
+        "n": 11,
+        "top1": 0.545455,
+        "top3": 0.818182,
+        "sector": 0.636364,
+        "joint": 0.545455,
+        "within_one": 0.545455,
+        "nll": 1.240047,
+        "brier": 0.608767,
+        "sector_marginal": 0.636364
+      },
+      "maps/19.png": {
+        "n": 9,
+        "top1": 0.888889,
+        "top3": 1.0,
+        "sector": 0.888889,
+        "joint": 0.888889,
+        "within_one": 0.888889,
+        "nll": 0.583283,
+        "brier": 0.226062,
+        "sector_marginal": 0.888889
+      },
+      "maps/2.png": {
+        "n": 23,
+        "top1": 0.695652,
+        "top3": 0.913043,
+        "sector": 0.695652,
+        "joint": 0.695652,
+        "within_one": 0.695652,
+        "nll": 0.997353,
+        "brier": 0.469361,
+        "sector_marginal": 0.695652
+      },
+      "maps/23.png": {
+        "n": 9,
+        "top1": 0.777778,
+        "top3": 1.0,
+        "sector": 0.777778,
+        "joint": 0.777778,
+        "within_one": 0.777778,
+        "nll": 1.00093,
+        "brier": 0.478714,
+        "sector_marginal": 0.777778
+      },
+      "maps/39.png": {
+        "n": 18,
+        "top1": 0.555556,
+        "top3": 1.0,
+        "sector": 0.722222,
+        "joint": 0.555556,
+        "within_one": 0.666667,
+        "nll": 1.267724,
+        "brier": 0.689053,
+        "sector_marginal": 0.722222
+      },
+      "maps/4.png": {
+        "n": 14,
+        "top1": 0.571429,
+        "top3": 0.928571,
+        "sector": 0.642857,
+        "joint": 0.571429,
+        "within_one": 0.642857,
+        "nll": 1.294949,
+        "brier": 0.636807,
+        "sector_marginal": 0.642857
+      },
+      "maps/46.png": {
+        "n": 11,
+        "top1": 1.0,
+        "top3": 1.0,
+        "sector": 1.0,
+        "joint": 1.0,
+        "within_one": 1.0,
+        "nll": 0.200646,
+        "brier": 0.060993,
+        "sector_marginal": 1.0
+      },
+      "maps/49.png": {
+        "n": 10,
+        "top1": 0.6,
+        "top3": 0.9,
+        "sector": 0.7,
+        "joint": 0.6,
+        "within_one": 0.6,
+        "nll": 1.295788,
+        "brier": 0.615842,
+        "sector_marginal": 0.7
+      },
+      "maps/55.png": {
+        "n": 14,
+        "top1": 0.785714,
+        "top3": 0.857143,
+        "sector": 0.857143,
+        "joint": 0.785714,
+        "within_one": 0.785714,
+        "nll": 0.980056,
+        "brier": 0.377448,
+        "sector_marginal": 0.857143
+      },
+      "maps/63.png": {
+        "n": 18,
+        "top1": 0.611111,
+        "top3": 0.833333,
+        "sector": 0.944444,
+        "joint": 0.611111,
+        "within_one": 0.722222,
+        "nll": 1.417274,
+        "brier": 0.59356,
+        "sector_marginal": 0.944444
+      },
+      "maps/65.png": {
+        "n": 14,
+        "top1": 0.785714,
+        "top3": 0.857143,
+        "sector": 1.0,
+        "joint": 0.785714,
+        "within_one": 0.785714,
+        "nll": 1.032941,
+        "brier": 0.353658,
+        "sector_marginal": 1.0
+      },
+      "maps/70.png": {
+        "n": 34,
+        "top1": 0.588235,
+        "top3": 0.823529,
+        "sector": 0.735294,
+        "joint": 0.588235,
+        "within_one": 0.647059,
+        "nll": 1.522144,
+        "brier": 0.626098,
+        "sector_marginal": 0.735294
+      }
+    },
+    "per_year": {
+      "2023": {
+        "n": 75,
+        "top1": 0.706667,
+        "top3": 0.933333,
+        "sector": 0.76,
+        "joint": 0.706667,
+        "within_one": 0.72,
+        "nll": 1.024123,
+        "brier": 0.477557,
+        "sector_marginal": 0.746667
+      },
+      "2024": {
+        "n": 70,
+        "top1": 0.685714,
+        "top3": 0.928571,
+        "sector": 0.785714,
+        "joint": 0.685714,
+        "within_one": 0.757143,
+        "nll": 1.050032,
+        "brier": 0.479717,
+        "sector_marginal": 0.785714
+      },
+      "2025": {
+        "n": 64,
+        "top1": 0.59375,
+        "top3": 0.84375,
+        "sector": 0.703125,
+        "joint": 0.59375,
+        "within_one": 0.59375,
+        "nll": 1.280289,
+        "brier": 0.600965,
+        "sector_marginal": 0.75
+      },
+      "2026": {
+        "n": 74,
+        "top1": 0.581081,
+        "top3": 0.864865,
+        "sector": 0.702703,
+        "joint": 0.581081,
+        "within_one": 0.608108,
+        "nll": 1.379525,
+        "brier": 0.589223,
+        "sector_marginal": 0.72973
+      }
+    }
+  }
+}

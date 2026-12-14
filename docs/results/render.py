@@ -33,10 +33,11 @@ METRICS = ("top1", "top3", "sector")
 CENTERS = (257, 633, 1009)
 BASE = json.loads((DATA / "metrics.json").read_bytes())
 ASTRA = json.loads((HERE / "astra-medium.json").read_bytes())["metrics"]
+AGENT = json.loads((HERE / "astra-agentic.json").read_bytes())
 COVERAGE = json.loads((DATA / "coverage.json").read_bytes())
 YEARS = sorted(ASTRA["per_year"])
 EXAMPLE = json.loads((HERE / "example.json").read_bytes())
-KINDS = {"overall": 768, "reference": 811, "seasons": 626, "astra": 935, "baseline": 941}
+KINDS = {"overall": 768, "reference": 811, "seasons": 626, "astra": 935, "baseline": 941, "paired": 718}
 
 
 def artwork():
@@ -75,6 +76,7 @@ class Figure:
     def header(self):
         title = {
             "overall": self.tr("OVERALL RESULTS", "全量评测"),
+            "paired": self.tr("TOOL USE", "工具辅助评测"),
             "reference": self.tr("2024 SUBSET", "2024 年子集"),
             "seasons": self.tr("BY SEASON", "分赛季表现"),
             "astra": self.tr("ASTRA MEDIUM", "Astra 独立评测"),
@@ -89,10 +91,15 @@ class Figure:
                 f"全部 {ASTRA['n']} 题中的 {ASTRA['per_year']['2024']['n']} 题",
             ),
             "seasons": self.tr("ASTRA VALUES SHOWN", "标注数值为 Astra 准确率"),
+            "paired": self.tr(f"{ASTRA['n']} MATCHED CLIPS", f"同一批 {ASTRA['n']} 题"),
             "astra": self.tr("ONE QUESTION", "单题输入与输出"),
             "baseline": self.tr("SPEED ESTIMATION", "速度曲线匹配"),
         }[self.kind]
         description = {
+            "paired": self.tr(
+                "Astra Medium, direct vs. Python with a physics tip. Paired changes in percentage points.",
+                "Astra Medium 直接作答与加入物理提示、开放 Python 后的配对比较。差值单位为百分点。",
+            ),
             "astra": self.tr(
                 "Map, audio and English prompt with Astra's ten probabilities.",
                 "地图、音频、英文提示词和 Astra 的十个概率。",
@@ -151,14 +158,44 @@ class Figure:
         )
         for center, name in zip(CENTERS, names):
             self.text(center, 203, name, 28, PAPER, "middle", not self.zh)
-        for pct in range(0, 81, 20):
-            y = 462 - 2.8 * pct
+        upper, scale = (100, 2.1) if self.kind == "paired" else (80, 2.8)
+        for pct in range(0, upper + 1, 20):
+            y = 462 - scale * pct
             self.text(71, y + 7, f"{pct}%", 19, MUTED, "end")
             for center in CENTERS:
                 stroke = "#7183a0" if pct == 0 else GRID
                 self.add(
                     f'<path d="M{center - 175} {y:g}h350" stroke="{stroke}" stroke-width="2"/>'
                 )
+
+    def paired(self):
+        blue = COLORS["vector"]
+        labels = (
+            (85, LIME, self.tr("Direct · Astra Medium", "直接作答 · Astra Medium")),
+            (628, blue, self.tr("Python + physics tip · Astra Medium", "Python + 物理提示 · Astra Medium")),
+        )
+        for x, c, label in labels:
+            self.add(f'<path d="M{x} 124h29v27h-29Z" fill="{c}"/>')
+            self.text(x + 45, 146, label, 25)
+        self.metric_axis()
+        for metric, center in zip(METRICS, CENTERS):
+            pair = AGENT["comparison"][metric]
+            for dx, color, row in [(-65, LIME, ASTRA), (65, blue, AGENT["metrics"])]:
+                x, y = center + dx, 462 - row[metric] * 210
+                self.add(f'<path d="M{x-48} 462V{y:.1f}h96V462Z" fill="{color}"/>')
+                self.text(x, y - 12, f"{row[metric]:.2%}", 24, color, "middle")
+            a, b = pair["ci95_pp"]
+            change = pair["delta_pp"]
+            self.text(center, 518, f"{change:+.2f}" + self.tr(" pp", " 个百分点"), 32, PAPER, "middle")
+            gained, lost = pair["gained"], pair["lost"]
+            self.text(center, 559, self.tr(f"{gained} gained · {lost} lost", f"改对 {gained} 题 · 改错 {lost} 题"), 23, MUTED, "middle")
+            self.text(center, 599, f"95% CI  [{a:+.2f}, {b:+.2f}]", 22, MUTED, "middle")
+        self.add(f'<path d="M50 633H1190" stroke="{GRID}" stroke-width="2"/>')
+        note = self.tr(
+            "Change with Python and the physics tip. Intervals resample all 17 circuits as groups.",
+            "差值为工具组减去直接作答组。95% 区间按 17 条赛道分组重采样估计。",
+        )
+        self.text(620, 680, note, 23, PAPER, "middle")
 
     def comparison(self):
         scores = {"astra": ASTRA, **{key: BASE[key]["metrics"] for key in self.models[1:]}}
@@ -504,6 +541,8 @@ class Figure:
             self.astra()
         elif self.kind == "baseline":
             self.baseline()
+        elif self.kind == "paired":
+            self.paired()
         else:
             self.legend()
             self.metric_axis()

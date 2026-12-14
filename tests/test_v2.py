@@ -6,6 +6,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from soundntrack.blind import blind
+from soundntrack.compare import compare
 from soundntrack.dataset import PROBABILITY_PROMPT, Dataset, read
 from soundntrack.score import score, validate
 
@@ -31,6 +32,22 @@ class ProbabilityTests(unittest.TestCase):
         i = self.data.ids()[0]
         with self.assertRaises(ValueError):
             score(self.data, [dict(id=i)], [i])
+
+    def test_paired_change(self):
+        ids = self.data.ids()
+        perfect, wrong = [], []
+        for ident in ids:
+            n = len(self.data.sectors[self.data.questions[ident]["image"]])
+            target = self.data.answers[ident]["turn"] - 1
+            p = [int(i == target) for i in range(n)]
+            perfect.append(dict(id=ident, probabilities=p))
+            wrong.append(dict(id=ident, probabilities=p[1:] + p[:1]))
+        change = compare(self.data, wrong, perfect[::-1], ids)
+        self.assertEqual(change["top1"]["ci95_pp"], [100, 100])
+        self.assertEqual(change["top1"]["gained"], len(ids))
+        self.assertEqual(change["top1"]["lost"], 0)
+        with self.assertRaises(ValueError):
+            compare(self.data, wrong, perfect[1:], ids)
 
     def test_metrics(self):
         d = self.data

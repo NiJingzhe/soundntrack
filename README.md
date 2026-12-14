@@ -10,7 +10,22 @@
 
 [Run with Harbor and Codex](#harbor-and-codex) · [Try the baselines](#quick-start) · [Add a method](#add-a-method)
 
-## Astra Medium vs. baselines
+## Does Python help GPT-6.3 Astra?
+
+**Astra Medium identified 182 of 283 turns with Python and a racing-physics tip, up from 99 with direct answers.** Top-1 increased on all 17 circuits. The tool-assisted run got 103 previously missed turns right and lost 20 previous hits. Top-3 rose from 180 to 253 hits and timing sector from 153 to 209.
+
+![Direct vs. tool-assisted on the same 283 clips. Top-1 improved from 34.98% to 64.31%, Top-3 from 63.60% to 89.40% and sector from 54.06% to 73.85%.](docs/results/paired.svg)
+
+Both runs used fresh native Codex subagents with the same model, medium reasoning, PNG and native WAV input. The direct run allowed arithmetic to normalize probabilities. The second added the [English physics tip](#harbor-and-codex) and local Python. All 283 questions used Python, with 434 successful calls. This measures the combined change. The 95% intervals resample whole circuits 20,000 times and describe variation across circuits in this public set.
+
+The subagents used separate folders with access restricted by instruction. The Docker tasks below use isolated file inputs. These scores come from the native subagent runs. [Run details](docs/results/astra-agentic.json) · [Python calls per question](docs/results/astra-tools.jsonl) · [Direct predictions](docs/results/astra-medium.jsonl) · [Tool-assisted predictions](docs/results/astra-agentic.jsonl)
+
+```bash
+python -m soundntrack score docs/results/astra-agentic.jsonl
+python -m soundntrack compare docs/results/astra-medium.jsonl docs/results/astra-agentic.jsonl
+```
+
+## Direct Astra Medium vs. baselines
 
 **GPT-6.3 Astra (medium) identified the exact turn in 99 of 283 clips.** The correct turn made its top three in 180 clips. Its first choice placed the car in the correct timing sector 153 times.
 
@@ -80,6 +95,10 @@ print(question.image, question.audio, question.prompt)
 ```
 
 ## Harbor and Codex
+
+[Download all 283 Harbor tasks](https://github.com/NiJingzhe/soundntrack/releases/download/harbor-v2/soundntrack-v2-harbor.zip) · [Release and SHA-256](https://github.com/NiJingzhe/soundntrack/releases/tag/harbor-v2)
+
+The ZIP unpacks to `tasks/` for direct use with `harbor run -p tasks`. The commands below build the same tasks from the repository.
 
 Each [Harbor task](https://docs.harborframework.com/tasks/overview) contains one real recording and its map. **Codex** is the default harness. The agent gets ten minutes, medium reasoning and an English tip.
 
