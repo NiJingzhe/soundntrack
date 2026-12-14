@@ -1,5 +1,7 @@
 # 数据怎么用
 
+默认使用 [v2](v2/)，题面为英文。详情见[独立评测说明](../README.zh-CN.md)和[抽样方法](../docs/v2.md)。以下介绍旧版，执行旧版命令时请显式指定 `--data data/real` 或 `--data data/pilot`。
+
 ## 真实图音对 · data/real
 
 克隆后可以直接读取 [283 段 WAV](real/audio/) 与 [10 张 PNG](real/maps/)。[无标签题面](real/questions.jsonl) 和 [带标签配对清单](real/pairs.jsonl) 按 ID 与特征版一一对应。赛道图由地图坐标绘制，同赛道的两年共用一张。

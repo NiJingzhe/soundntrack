@@ -43,3 +43,11 @@ demo.html
 !/data/real/splits/by_circuit.json
 !/data/real/splits/2023.txt
 !/data/real/splits/2024.txt
+!/data/v2/
+/data/v2/*
+!/data/v2/*.json
+!/data/v2/*.jsonl
+!/data/v2/audio/
+!/data/v2/maps/
+!/data/v2/geometry/
+!/data/v2/splits/

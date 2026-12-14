@@ -1,0 +1,7 @@
+{
+  "version": 2,
+  "independent": true,
+  "probabilities_required": true,
+  "language": "en",
+  "nll_floor": 1e-15
+}

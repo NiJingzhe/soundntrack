@@ -6,6 +6,14 @@ from pathlib import Path
 
 import numpy as np
 
+PROBABILITY_PROMPT = (
+    "Using only the circuit map and this six-second onboard recording, estimate which "
+    "numbered turn the car passes at 3.00 seconds. Treat this question independently. "
+    "Return a probability for every numbered turn on the map, in order from T1 to TN. "
+    "Each probability must be between 0 and 1 and their sum must be 1. "
+    'Return only a JSON object of the form {"probabilities":[p1,...,pN]} with numeric values.'
+)
+
 PROMPT = (
     "根据赛道图与 6 秒车载音频，判断第 3.00 秒车辆正经过图中哪个编号弯道，"
     "以及所属计时段。按可能性从高到低给出 1 至 3 个不同弯号。"
@@ -39,8 +47,13 @@ class Example:
 
 @dataclass(frozen=True)
 class Prediction:
-    sector: int
-    turns: list[int]
+    probabilities: list[float]
+
+    @classmethod
+    def from_scores(cls, scores):
+        scores = np.asarray(scores, dtype=float)
+        weights = np.exp(scores - scores.max())
+        return cls((weights / weights.sum()).tolist())
 
 
 def read(path):
@@ -65,6 +78,7 @@ def index(path):
 class Dataset:
     def __init__(self, root):
         self.root = Path(root)
+        self.probabilities_required = (self.root / "protocol.json").is_file()
         self.cached = (self.root / "features.npz").exists()
         if self.cached:
             self.load_features()
@@ -92,7 +106,13 @@ class Dataset:
         self.years = {i: r["year"] for i, r in labels.items()}
         self.answers = {i: {k: r[k] for k in ("id", "sector", "turn")} for i, r in labels.items()}
         self.questions = {
-            i: dict(id=i, image=r["circuit"], audio=None, prompt=PROMPT) for i, r in labels.items()
+            i: dict(
+                id=i,
+                image=r["circuit"],
+                audio=None,
+                prompt=PROBABILITY_PROMPT if self.probabilities_required else PROMPT,
+            )
+            for i, r in labels.items()
         }
         self.maps = sorted({q["image"] for q in self.questions.values()})
         self.sectors = {im: self.profiles[im]["sector"] for im in self.maps}

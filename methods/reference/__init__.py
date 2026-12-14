@@ -22,6 +22,7 @@ class Method:
     def predict(self, query):
         sim = self.templates @ template(query)
         # Several reference laps may contain the same turn.
-        turns = list(dict.fromkeys(self.turns[i] for i in np.argsort(-sim)))[:3]
         sectors = query.cached.sectors if query.cached else trace(query.image)["sector"]
-        return Prediction(sectors[turns[0] - 1], turns)
+        scores = np.full(len(sectors), sim.min() - 0.05)
+        np.maximum.at(scores, np.array(self.turns) - 1, sim)
+        return Prediction.from_scores(10 * scores)

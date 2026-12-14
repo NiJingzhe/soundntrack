@@ -1,110 +1,81 @@
-![Sound & Track · 听声识弯](docs/title.svg)
+![Sound & Track](docs/title.svg)
 
 [English](README.md) · **简体中文**
 
 # 听声识弯
 
-听到连续降挡、短暂收油、重新加速。给你一张赛道图和 6 秒车载录音，能否判断赛车在 **第 3.00 秒** 经过哪个编号弯道、属于哪个计时段？
+先[听一段六秒的车载录音](data/v2/audio/02a16a9d92145104.wav)，再[看赛道图](data/v2/maps/151.png)。**第 3.00 秒，车手正在经过哪个弯？** 请为图中每个编号弯道给出概率。
 
-**283 段真实录音，20 个杆位圈，10 条赛道，覆盖 2023、2024 两个赛季。** 全部录音来自 [F1 官方车载视频](data/pilot/sources.json)，没有合成引擎声。[试听第 1 题的 6 秒 WAV](https://raw.githubusercontent.com/NiJingzhe/soundntrack/main/data/real/audio/0130e729d1a5a8cd.wav) · [查看对应赛道图](data/real/maps/151.png) · [观看原视频](https://www.youtube.com/watch?v=rweng8ZTfm4&t=51s) · [查看各题时间戳](data/pilot/index.csv)
-
-[数据怎么用](data/README.md) · [如何制作更多题](synthesis/README.md) · [如何跑模型和接入新方法](methods/README.md) · [实验记录与局限](docs/pilot.md)
+**v2 共 283 条真实录音，覆盖 17 条赛道、31 位车手和 2023–2026 四个赛季。** 录音取自 81 份练习赛、排位赛和正赛视频，全部使用实录声音。[题目](data/v2/questions.jsonl) · [答案、视频与时间戳](data/v2/pairs.jsonl) · [车手与车队](data/v2/coverage.json) · [评测结果](data/v2/metrics.json)
 
 ## 快速开始
 
-推荐使用 Python 3.12。默认使用从真实音频和地图提取的特征，在 CPU 上重新训练并评分。安装依赖后即可离线运行。克隆仓库时会同时下载 [283 个 WAV 文件](data/real/audio/) 和 [10 张赛道图](data/real/maps/)，无需另行获取视频。
+推荐使用 Python 3.12 虚拟环境。克隆后即可获得 WAV 和 PNG。
 
 ```bash
 git clone https://github.com/NiJingzhe/soundntrack.git
 cd soundntrack
-python -m venv .venv
-```
-
-macOS 或 Linux 运行 `source .venv/bin/activate`。Windows PowerShell 运行 `.venv\Scripts\Activate.ps1`。
-
-```bash
 python -m pip install -r requirements.txt
 python -m soundntrack verify
-python -m soundntrack run --method all
-```
-
-每个方法的配置、逐题预测和分数分别写入 `runs/<数据集>/<方法>/` 下的 `config.json`、`predictions.jsonl` 和 `metrics.json`。使用 `--out` 保存不同实验。
-
-```bash
-python -m soundntrack run --method png --param trees=100 --param jobs=1 --out runs/experiment
-python -m soundntrack score runs/experiment/png/predictions.jsonl
-python -m soundntrack run --method reference --reference-year 2023 --test-year 2024
-python -m soundntrack score runs/pilot/reference/predictions.jsonl --year 2024
-```
-
-## 试听和直接评测
-
-```bash
 python -m soundntrack preview
-python -m soundntrack verify --data data/real
-python -m soundntrack run --data data/real --method png
+python -m soundntrack run --method all
+python -m soundntrack score runs/v2/png/predictions.jsonl
 ```
 
-用浏览器打开生成的 `data/real/demo.html` 就能离线答题。每段 WAV 为 6 秒，16 kHz 单声道 PCM16。用 [questions.jsonl](data/real/questions.jsonl) 盲测，图音路径均以 `data/real/` 为根目录。[pairs.jsonl](data/real/pairs.jsonl) 额外提供弯号、计时段和原视频时间戳，适合训练和核验。
-
-## 真实录音实验
-
-| 方法 | 评测方式 | 题数 | 弯号首选 | 弯号前三 | 计时段 |
-| --- | --- | ---: | ---: | ---: | ---: |
-| 均匀猜测的理论期望 | 留出赛道 | 283 | 6.75% | 20.25% | — |
-| [PNG 与音频](methods/png/) | 留出赛道 | 283 | **28.27%** | 62.19% | 49.47% |
-| [矢量地图与音频](methods/vector/) | 留出赛道 | 283 | 27.92% | 65.37% | 50.53% |
-| [跨年参考检索](methods/reference/) | 同赛道 2023 → 2024 | 143 | 74.13% | 85.31% | 81.12% |
-
-**留出赛道** 每次留出一条赛道的两年数据，其余九条用来训练。PNG 方法识别路面与弯号，根据曲率、制动和抓地约束估算每个弯的速度曲线，再用 ExtraTrees 学习从音频预测曲线。矢量方法直接读取无时间戳的赛道坐标。[随机方法](methods/random/)无放回抽取弯号，单次得分会与理论期望有差异。
-
-**跨年参考检索** 允许使用同一赛道 2023 年已知弯号的录音，按时频模板相似度匹配。单看 2024 年的 143 道题，留出赛道的 PNG 方法答对 41 道，允许参考后答对 106 道。这是两种不同的评测条件。相邻片段可能重叠，请勿按片段随机切分。
-
-[完整结果](data/pilot/metrics.json) · [实验依赖版本](data/pilot/environment.txt)
-
-## 读取一道题
+打开 `data/v2/demo.html` 自测。页面内含答案。每次实验会把配置、逐题预测与成绩写入 `runs/<数据集>/<方法>/`。
 
 ```python
 from soundntrack.dataset import Dataset
 
-data = Dataset("data/real")
-q = data.query(data.ids()[0])
-print(q.audio, q.image, q.prompt)
-# 使用 Dataset("data/pilot") 读取相同 ID 的预计算特征。
+data = Dataset("data/v2")
+question = data.query(data.ids()[0])
+print(question.image, question.audio, question.prompt)
 ```
 
-每题有 540 维声音描述、1,920 维检索模板。地图特征包含每个候选弯道的 31 点理论速度曲线。[标签](data/pilot/labels.jsonl)及时间索引用于复现与核验。评测时请隔离答案、视频时间、来源和相邻片段。
+## 逐题独立评测
 
-外部方法按 ID 每题输出一行 JSON，计时段为 1 至 3 的整数，按置信度提交一至三个不重复的弯号。
+每道题使用全新上下文，只提供一张地图、一段录音和[统一英文题面](soundntrack/dataset.py)。禁止利用其他测试题、弯号配额、共享预测缓存、答案文件或反查原视频。公开集供开发和复现，正式盲测需保密题源和标签。
 
-```json
-{"id":"0130e729d1a5a8cd","sector":2,"turns":[12,11,13]}
+```bash
+python -m soundntrack blind --out runs/blind01 --adapter python /absolute/path/to/adapter.py
+python -m soundntrack run --method png --param trees=100 --out runs/experiment
+python -m soundntrack run --method reference --reference-year 2025 --test-year 2026
 ```
 
-## 从整圈录音重建或扩充题集
+`blind` 随机打乱题序，为每道题新建进程和临时目录。目录中只有 `map.png` 和 `clip.wav`，英文题面通过标准输入传入。适配器只向标准输出写一个 JSON 对象，唯一字段 `probabilities` 为 T1 到 TN 的概率数组。每个数必须有限且在 [0,1] 之间，总和与 1 的误差最多为 1e−6。控制器补上 ID，写入本题结果后才发下一题，最后统一评分。每次运行需指定新目录。进程隔离无法阻止访问共享文件或复用远端对话，运行不受信任的代码时需另设沙箱。
 
-重建时，将有权使用的完整单圈录音按 [sources.json](data/pilot/sources.json) 中的 id 放入 `data/raw/audio/<id>.<扩展名>`，圈前后保留少量余量。构建时指定空目录。
+离线评分文件使用 JSONL，每行只有 `id` 和 `probabilities`，每题恰好一行。可在 blind 和 score 两端加 `--year 2026` 单测该年。弯道按概率降序排列，同分时小弯号优先。主计时段准确率按第一名弯道所属计时段计算，`sector_marginal` 则把同段概率相加后选最高段。NLL 取正确弯道概率的负自然对数再求均值，概率下限为 1e−15。Brier 将各弯概率与独热标签的平方差求和，再对题目取平均。两项损失均为越低越好。
+
+## 基线
+
+| 方法 | 题数 | 弯道 Top‑1 | 弯道 Top‑3 | 计时段 | NLL ↓ | Brier ↓ |
+|---|---:|---:|---:|---:|---:|---:|
+| png | 283 | 20.85% | 52.30% | 42.05% | 2.364 | 0.886 |
+| random | 283 | 6.36% | 19.79% | 35.69% | 2.714 | 0.933 |
+| reference | 70 | 22.86% | 38.57% | 38.57% | 2.859 | 0.888 |
+| vector | 283 | 21.91% | 55.48% | 43.46% | 2.338 | 0.882 |
+
+PNG 从像素还原弯道几何，再与音频预测的速度曲线比较。Vector 直接读取无时间戳的几何。Random 用固定种子生成接近均匀分布的随机排名。三者每折留出整条赛道。Reference 使用 2023 年同赛道带标签录音预测 2024 年，缺参考的四条赛道回退到均匀分布，测试范围与前三种方法不同。基线概率由启发式规则转换，未经校准。[逐赛季、逐赛道成绩](data/v2/metrics.json)
+
+接入新方法时，把[模板](methods/_template/)复制到 `methods/my_method/`，实现 `fit(train)` 与 `predict(query)`，返回 `Prediction(probabilities=values)` 或 `Prediction.from_scores(logits)`。运行 `python -m soundntrack run --method my_method`。进程内基线每折复用训练好的模型，适合可信代码，外部推理请走 `blind`。
+
+## 数据和复现
+
+| 赛季 | 题数 | 车手 | 车队名称 |
+|---|---:|---:|---:|
+| 2023 | 75 | 18 | 10 |
+| 2024 | 70 | 15 | 9 |
+| 2025 | 64 | 12 | 9 |
+| 2026 | 74 | 17 | 9 |
+
+四季合并去重后有 31 位车手，按录音当时的车队名称计有 15 个，包含改名。各年覆盖不同。每张地图至少有三位车手，至少一个弯没出现、一个弯出现三次以上。同一视频内的选中片段互不重叠。[抽样代码](synthesis/curate.py)在满足覆盖条件的前提下随机选题。弯道标签通过引擎转速和位置数据估计，剪辑点和密集弯道附近仍可能有误差。
+
+要按字节复核现有数据，请将与构建时格式相同的原录音按 YouTube ID 命名，放入 `data/originals/`，使用相同解码器。扩充题目请看[构建指南](synthesis/README.md)和[v2 对齐与抽样说明](docs/v2.md)。
 
 ```bash
 python -m pip install -r synthesis/requirements.txt
-python -m soundntrack collect timing
-python -m soundntrack collect maps
-python -m soundntrack build --out data/rebuilt
-python -m soundntrack verify --data data/rebuilt --deep
+python -m synthesis.replay --audio data/originals --out data/replayed
+python -m soundntrack verify --data data/replayed
 ```
 
-扩充题集时复制目录清单，填写新录音的赛道、年份、车号、会话和圈号，在采集、构建、深度校验时传入同一个 `--sources my_sources.json`。[详细步骤](synthesis/README.md)
-
-## 接入新方法
-
-```bash
-python -c "import shutil; shutil.copytree('methods/_template','methods/my_method')"
-python -m soundntrack run --method my_method --param turn=1
-python -m soundntrack score runs/pilot/my_method/predictions.jsonl
-```
-
-在新目录内实现 `Method.fit(train)` 和 `Method.predict(query)`，返回 `Prediction(sector=1, turns=[1, 2, 3])`。每一折都会创建新的模型。用 `protocol` 选择 `unseen` 或 `reference`。默认特征版读取 `query.cached`，用 `--data data/real` 读取 `query.image`、`query.audio` 和 `query.prompt`。使用矢量几何需声明 `uses_geometry=True`。
-
-[方法模板](methods/_template/) · [数据接口](soundntrack/dataset.py) · [拆分与训练](soundntrack/runner.py) · [评分器](soundntrack/score.py)
-
-运行 `python -m unittest discover -s tests -v` 检查工作流。本项目为独立研究原型。[来源与使用说明](docs/pilot.md#sources)
+[旧版 283 条](data/real/)和[旧版特征](data/pilot/)仍可通过 `--data data/real` 及 `--data data/pilot` 读取。v2 保留了其中 56 条，另加 227 条。两个版本存在交集，切勿直接分作训练集和测试集。[历史实验](docs/pilot.md) · [旧版代码和提交格式](https://github.com/NiJingzhe/soundntrack/tree/2b49892)

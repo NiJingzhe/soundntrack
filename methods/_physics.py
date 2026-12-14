@@ -66,8 +66,7 @@ class ProfileModel:
         self.model.fit(x, y)
 
     def predict(self, query):
-        sectors, profiles = self.profile(query)
+        _sectors, profiles = self.profile(query)
         v = self.model.predict(descriptor(query)[None])
         d = ((describe(v) - describe(profiles)) ** 2).mean(1)
-        turns = (np.argsort(d)[:3] + 1).tolist()
-        return Prediction(sectors[turns[0] - 1], turns)
+        return Prediction.from_scores(-d / max(float(np.median(d)), 1e-9))

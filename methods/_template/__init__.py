@@ -2,6 +2,8 @@
 
 from soundntrack.dataset import Example, Prediction, Query
 
+from ..png.pixels import trace
+
 
 class Method:
     protocol = "unseen"
@@ -16,4 +18,5 @@ class Method:
 
     def predict(self, query: Query) -> Prediction:
         # Read query.image and query.audio here. A multimodal model can use query.prompt.
-        return Prediction(sector=1, turns=[self.turn])
+        n = len(query.cached.sectors if query.cached else trace(query.image)["sector"])
+        return Prediction.from_scores([int(t == self.turn) for t in range(1, n + 1)])

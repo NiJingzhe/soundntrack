@@ -6,7 +6,7 @@ from collections import Counter
 import numpy as np
 import soundfile as sf
 
-from soundntrack.dataset import PROMPT, manifests, write
+from soundntrack.dataset import PROBABILITY_PROMPT, manifests, write
 
 from .locate import locate
 from .maps import build_maps
@@ -84,7 +84,7 @@ def build(sources, raw, out):
             ident = hashlib.sha256(clip.tobytes()).hexdigest()[:16]
             audio = f"audio/{ident}.wav"
             sf.write(out / audio, clip, SR, subtype="PCM_16")
-            q = dict(id=ident, image=f"maps/{circuit}.png", audio=audio, prompt=PROMPT)
+            q = dict(id=ident, image=f"maps/{circuit}.png", audio=audio, prompt=PROBABILITY_PROMPT)
             label = dict(sector=sec, turn=i + 1)
             idx = abs(car[0] - t).argmin()
             provenance = dict(
@@ -111,6 +111,10 @@ def build(sources, raw, out):
             )
             pairs.append(dict(**q, answer=label, provenance=provenance))
 
+    (out / "protocol.json").write_text(
+        '{"version":2,"independent":true,"probabilities_required":true,"language":"en"}\n',
+        encoding="utf-8",
+    )
     manifests(out, pairs)
     write(out / "private/excluded.jsonl", rejected)
     write(out / "private/alignment.jsonl", checks)

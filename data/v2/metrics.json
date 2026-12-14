@@ -1,0 +1,1011 @@
+{
+  "png": {
+    "config": {
+      "method": "png",
+      "params": {},
+      "protocol": "unseen",
+      "uses_geometry": false,
+      "input_mode": "media",
+      "data": "data/v2"
+    },
+    "metrics": {
+      "n": 283,
+      "top1": 0.208481,
+      "top3": 0.522968,
+      "sector": 0.420495,
+      "joint": 0.208481,
+      "within_one": 0.286219,
+      "nll": 2.363869,
+      "brier": 0.886383,
+      "sector_marginal": 0.484099,
+      "macro_top1": 0.223419,
+      "per_circuit": {
+        "maps/10.png": {
+          "n": 20,
+          "top1": 0.1,
+          "top3": 0.4,
+          "sector": 0.25,
+          "joint": 0.1,
+          "within_one": 0.15,
+          "nll": 2.565574,
+          "brier": 0.912535,
+          "sector_marginal": 0.55
+        },
+        "maps/14.png": {
+          "n": 23,
+          "top1": 0.173913,
+          "top3": 0.608696,
+          "sector": 0.391304,
+          "joint": 0.173913,
+          "within_one": 0.173913,
+          "nll": 2.270786,
+          "brier": 0.872864,
+          "sector_marginal": 0.478261
+        },
+        "maps/15.png": {
+          "n": 24,
+          "top1": 0.083333,
+          "top3": 0.5,
+          "sector": 0.166667,
+          "joint": 0.083333,
+          "within_one": 0.083333,
+          "nll": 2.350821,
+          "brier": 0.893148,
+          "sector_marginal": 0.375
+        },
+        "maps/150.png": {
+          "n": 18,
+          "top1": 0.222222,
+          "top3": 0.444444,
+          "sector": 0.555556,
+          "joint": 0.222222,
+          "within_one": 0.388889,
+          "nll": 2.514512,
+          "brier": 0.905962,
+          "sector_marginal": 0.611111
+        },
+        "maps/151.png": {
+          "n": 13,
+          "top1": 0.153846,
+          "top3": 0.692308,
+          "sector": 0.230769,
+          "joint": 0.153846,
+          "within_one": 0.153846,
+          "nll": 2.469649,
+          "brier": 0.894424,
+          "sector_marginal": 0.230769
+        },
+        "maps/152.png": {
+          "n": 11,
+          "top1": 0.363636,
+          "top3": 0.454545,
+          "sector": 0.636364,
+          "joint": 0.363636,
+          "within_one": 0.454545,
+          "nll": 2.384108,
+          "brier": 0.883945,
+          "sector_marginal": 0.545455
+        },
+        "maps/19.png": {
+          "n": 9,
+          "top1": 0.0,
+          "top3": 0.777778,
+          "sector": 0.555556,
+          "joint": 0.0,
+          "within_one": 0.444444,
+          "nll": 1.911306,
+          "brier": 0.835151,
+          "sector_marginal": 0.555556
+        },
+        "maps/2.png": {
+          "n": 23,
+          "top1": 0.217391,
+          "top3": 0.565217,
+          "sector": 0.347826,
+          "joint": 0.217391,
+          "within_one": 0.217391,
+          "nll": 2.45021,
+          "brier": 0.891092,
+          "sector_marginal": 0.478261
+        },
+        "maps/23.png": {
+          "n": 9,
+          "top1": 0.666667,
+          "top3": 0.777778,
+          "sector": 0.888889,
+          "joint": 0.666667,
+          "within_one": 0.666667,
+          "nll": 2.138682,
+          "brier": 0.848382,
+          "sector_marginal": 0.777778
+        },
+        "maps/39.png": {
+          "n": 18,
+          "top1": 0.111111,
+          "top3": 0.611111,
+          "sector": 0.444444,
+          "joint": 0.111111,
+          "within_one": 0.333333,
+          "nll": 1.988047,
+          "brier": 0.843389,
+          "sector_marginal": 0.388889
+        },
+        "maps/4.png": {
+          "n": 14,
+          "top1": 0.214286,
+          "top3": 0.428571,
+          "sector": 0.642857,
+          "joint": 0.214286,
+          "within_one": 0.357143,
+          "nll": 2.309719,
+          "brier": 0.885199,
+          "sector_marginal": 0.357143
+        },
+        "maps/46.png": {
+          "n": 11,
+          "top1": 0.181818,
+          "top3": 0.454545,
+          "sector": 0.363636,
+          "joint": 0.181818,
+          "within_one": 0.181818,
+          "nll": 2.583937,
+          "brier": 0.904831,
+          "sector_marginal": 0.363636
+        },
+        "maps/49.png": {
+          "n": 10,
+          "top1": 0.4,
+          "top3": 0.6,
+          "sector": 0.5,
+          "joint": 0.4,
+          "within_one": 0.5,
+          "nll": 2.331806,
+          "brier": 0.878827,
+          "sector_marginal": 0.6
+        },
+        "maps/55.png": {
+          "n": 14,
+          "top1": 0.142857,
+          "top3": 0.428571,
+          "sector": 0.357143,
+          "joint": 0.142857,
+          "within_one": 0.285714,
+          "nll": 2.392041,
+          "brier": 0.895976,
+          "sector_marginal": 0.5
+        },
+        "maps/63.png": {
+          "n": 18,
+          "top1": 0.388889,
+          "top3": 0.666667,
+          "sector": 0.555556,
+          "joint": 0.388889,
+          "within_one": 0.5,
+          "nll": 2.170938,
+          "brier": 0.856687,
+          "sector_marginal": 0.611111
+        },
+        "maps/65.png": {
+          "n": 14,
+          "top1": 0.142857,
+          "top3": 0.357143,
+          "sector": 0.357143,
+          "joint": 0.142857,
+          "within_one": 0.142857,
+          "nll": 2.611878,
+          "brier": 0.916562,
+          "sector_marginal": 0.571429
+        },
+        "maps/70.png": {
+          "n": 34,
+          "top1": 0.235294,
+          "top3": 0.411765,
+          "sector": 0.411765,
+          "joint": 0.235294,
+          "within_one": 0.294118,
+          "nll": 2.45956,
+          "brier": 0.901998,
+          "sector_marginal": 0.441176
+        }
+      },
+      "per_year": {
+        "2023": {
+          "n": 75,
+          "top1": 0.12,
+          "top3": 0.546667,
+          "sector": 0.346667,
+          "joint": 0.12,
+          "within_one": 0.186667,
+          "nll": 2.29349,
+          "brier": 0.878153,
+          "sector_marginal": 0.44
+        },
+        "2024": {
+          "n": 70,
+          "top1": 0.285714,
+          "top3": 0.571429,
+          "sector": 0.428571,
+          "joint": 0.285714,
+          "within_one": 0.385714,
+          "nll": 2.299903,
+          "brier": 0.876889,
+          "sector_marginal": 0.4
+        },
+        "2025": {
+          "n": 64,
+          "top1": 0.28125,
+          "top3": 0.5,
+          "sector": 0.5625,
+          "joint": 0.28125,
+          "within_one": 0.390625,
+          "nll": 2.399539,
+          "brier": 0.891178,
+          "sector_marginal": 0.609375
+        },
+        "2026": {
+          "n": 74,
+          "top1": 0.162162,
+          "top3": 0.472973,
+          "sector": 0.364865,
+          "joint": 0.162162,
+          "within_one": 0.202703,
+          "nll": 2.464858,
+          "brier": 0.899556,
+          "sector_marginal": 0.5
+        }
+      },
+      "uniform_top1": 0.067046,
+      "uniform_top3": 0.201139,
+      "shuffled_top1": 0.081777,
+      "macro_bootstrap_95": [
+        0.15847,
+        0.3023
+      ]
+    }
+  },
+  "random": {
+    "config": {
+      "method": "random",
+      "params": {},
+      "protocol": "unseen",
+      "uses_geometry": false,
+      "input_mode": "media",
+      "data": "data/v2"
+    },
+    "metrics": {
+      "n": 283,
+      "top1": 0.063604,
+      "top3": 0.19788,
+      "sector": 0.35689,
+      "joint": 0.063604,
+      "within_one": 0.201413,
+      "nll": 2.713641,
+      "brier": 0.932954,
+      "sector_marginal": 0.40636,
+      "macro_top1": 0.061537,
+      "per_circuit": {
+        "maps/10.png": {
+          "n": 20,
+          "top1": 0.1,
+          "top3": 0.2,
+          "sector": 0.45,
+          "joint": 0.1,
+          "within_one": 0.25,
+          "nll": 2.639057,
+          "brier": 0.928571,
+          "sector_marginal": 0.5
+        },
+        "maps/14.png": {
+          "n": 23,
+          "top1": 0.217391,
+          "top3": 0.304348,
+          "sector": 0.478261,
+          "joint": 0.217391,
+          "within_one": 0.391304,
+          "nll": 2.70805,
+          "brier": 0.933333,
+          "sector_marginal": 0.478261
+        },
+        "maps/15.png": {
+          "n": 24,
+          "top1": 0.083333,
+          "top3": 0.25,
+          "sector": 0.25,
+          "joint": 0.083333,
+          "within_one": 0.208333,
+          "nll": 2.639057,
+          "brier": 0.928571,
+          "sector_marginal": 0.291667
+        },
+        "maps/150.png": {
+          "n": 18,
+          "top1": 0.0,
+          "top3": 0.055556,
+          "sector": 0.222222,
+          "joint": 0.0,
+          "within_one": 0.111111,
+          "nll": 2.772588,
+          "brier": 0.9375,
+          "sector_marginal": 0.277778
+        },
+        "maps/151.png": {
+          "n": 13,
+          "top1": 0.0,
+          "top3": 0.153846,
+          "sector": 0.461538,
+          "joint": 0.0,
+          "within_one": 0.076923,
+          "nll": 2.944439,
+          "brier": 0.947368,
+          "sector_marginal": 0.384615
+        },
+        "maps/152.png": {
+          "n": 11,
+          "top1": 0.090909,
+          "top3": 0.363636,
+          "sector": 0.363636,
+          "joint": 0.090909,
+          "within_one": 0.181818,
+          "nll": 2.833212,
+          "brier": 0.941176,
+          "sector_marginal": 0.454545
+        },
+        "maps/19.png": {
+          "n": 9,
+          "top1": 0.222222,
+          "top3": 0.444444,
+          "sector": 0.222222,
+          "joint": 0.222222,
+          "within_one": 0.222222,
+          "nll": 2.302584,
+          "brier": 0.9,
+          "sector_marginal": 0.333333
+        },
+        "maps/2.png": {
+          "n": 23,
+          "top1": 0.0,
+          "top3": 0.130435,
+          "sector": 0.478261,
+          "joint": 0.0,
+          "within_one": 0.130435,
+          "nll": 2.890372,
+          "brier": 0.944444,
+          "sector_marginal": 0.478261
+        },
+        "maps/23.png": {
+          "n": 9,
+          "top1": 0.0,
+          "top3": 0.0,
+          "sector": 0.222222,
+          "joint": 0.0,
+          "within_one": 0.111111,
+          "nll": 2.63906,
+          "brier": 0.928572,
+          "sector_marginal": 0.222222
+        },
+        "maps/39.png": {
+          "n": 18,
+          "top1": 0.055556,
+          "top3": 0.277778,
+          "sector": 0.388889,
+          "joint": 0.055556,
+          "within_one": 0.333333,
+          "nll": 2.397895,
+          "brier": 0.909091,
+          "sector_marginal": 0.222222
+        },
+        "maps/4.png": {
+          "n": 14,
+          "top1": 0.071429,
+          "top3": 0.214286,
+          "sector": 0.142857,
+          "joint": 0.071429,
+          "within_one": 0.142857,
+          "nll": 2.639058,
+          "brier": 0.928572,
+          "sector_marginal": 0.357143
+        },
+        "maps/46.png": {
+          "n": 11,
+          "top1": 0.090909,
+          "top3": 0.272727,
+          "sector": 0.272727,
+          "joint": 0.090909,
+          "within_one": 0.090909,
+          "nll": 2.890371,
+          "brier": 0.944444,
+          "sector_marginal": 0.363636
+        },
+        "maps/49.png": {
+          "n": 10,
+          "top1": 0.0,
+          "top3": 0.1,
+          "sector": 0.0,
+          "joint": 0.0,
+          "within_one": 0.0,
+          "nll": 2.772589,
+          "brier": 0.9375,
+          "sector_marginal": 0.4
+        },
+        "maps/55.png": {
+          "n": 14,
+          "top1": 0.0,
+          "top3": 0.214286,
+          "sector": 0.5,
+          "joint": 0.0,
+          "within_one": 0.142857,
+          "nll": 2.639057,
+          "brier": 0.928571,
+          "sector_marginal": 0.357143
+        },
+        "maps/63.png": {
+          "n": 18,
+          "top1": 0.055556,
+          "top3": 0.222222,
+          "sector": 0.444444,
+          "joint": 0.055556,
+          "within_one": 0.166667,
+          "nll": 2.70805,
+          "brier": 0.933333,
+          "sector_marginal": 0.611111
+        },
+        "maps/65.png": {
+          "n": 14,
+          "top1": 0.0,
+          "top3": 0.0,
+          "sector": 0.428571,
+          "joint": 0.0,
+          "within_one": 0.285714,
+          "nll": 2.833213,
+          "brier": 0.941176,
+          "sector_marginal": 0.571429
+        },
+        "maps/70.png": {
+          "n": 34,
+          "top1": 0.058824,
+          "top3": 0.176471,
+          "sector": 0.382353,
+          "joint": 0.058824,
+          "within_one": 0.264706,
+          "nll": 2.77259,
+          "brier": 0.9375,
+          "sector_marginal": 0.441176
+        }
+      },
+      "per_year": {
+        "2023": {
+          "n": 75,
+          "top1": 0.08,
+          "top3": 0.226667,
+          "sector": 0.386667,
+          "joint": 0.08,
+          "within_one": 0.213333,
+          "nll": 2.671628,
+          "brier": 0.929391,
+          "sector_marginal": 0.413333
+        },
+        "2024": {
+          "n": 70,
+          "top1": 0.042857,
+          "top3": 0.242857,
+          "sector": 0.3,
+          "joint": 0.042857,
+          "within_one": 0.171429,
+          "nll": 2.73598,
+          "brier": 0.934289,
+          "sector_marginal": 0.314286
+        },
+        "2025": {
+          "n": 64,
+          "top1": 0.03125,
+          "top3": 0.125,
+          "sector": 0.296875,
+          "joint": 0.03125,
+          "within_one": 0.15625,
+          "nll": 2.726686,
+          "brier": 0.934184,
+          "sector_marginal": 0.453125
+        },
+        "2026": {
+          "n": 74,
+          "top1": 0.094595,
+          "top3": 0.189189,
+          "sector": 0.432432,
+          "joint": 0.094595,
+          "within_one": 0.256757,
+          "nll": 2.723806,
+          "brier": 0.934238,
+          "sector_marginal": 0.445946
+        }
+      },
+      "uniform_top1": 0.067046,
+      "uniform_top3": 0.201139,
+      "shuffled_top1": 0.063572,
+      "macro_bootstrap_95": [
+        0.03098,
+        0.09603
+      ]
+    }
+  },
+  "reference": {
+    "config": {
+      "method": "reference",
+      "params": {},
+      "protocol": "reference",
+      "uses_geometry": false,
+      "input_mode": "media",
+      "data": "data/v2",
+      "reference_year": 2023,
+      "test_year": 2024,
+      "uniform_fallback": [
+        "maps/152.png",
+        "maps/49.png",
+        "maps/55.png",
+        "maps/65.png"
+      ]
+    },
+    "metrics": {
+      "n": 70,
+      "top1": 0.228571,
+      "top3": 0.385714,
+      "sector": 0.385714,
+      "joint": 0.228571,
+      "within_one": 0.285714,
+      "nll": 2.859103,
+      "brier": 0.888249,
+      "sector_marginal": 0.414286,
+      "macro_top1": 0.215185,
+      "per_circuit": {
+        "maps/10.png": {
+          "n": 4,
+          "top1": 0.25,
+          "top3": 0.5,
+          "sector": 0.75,
+          "joint": 0.25,
+          "within_one": 0.5,
+          "nll": 2.651056,
+          "brier": 0.942062,
+          "sector_marginal": 0.75
+        },
+        "maps/15.png": {
+          "n": 9,
+          "top1": 0.444444,
+          "top3": 0.555556,
+          "sector": 0.555556,
+          "joint": 0.444444,
+          "within_one": 0.444444,
+          "nll": 2.529717,
+          "brier": 0.672792,
+          "sector_marginal": 0.555556
+        },
+        "maps/151.png": {
+          "n": 4,
+          "top1": 0.25,
+          "top3": 0.5,
+          "sector": 0.25,
+          "joint": 0.25,
+          "within_one": 0.25,
+          "nll": 3.154303,
+          "brier": 0.929453,
+          "sector_marginal": 0.5
+        },
+        "maps/152.png": {
+          "n": 3,
+          "top1": 0.0,
+          "top3": 0.0,
+          "sector": 0.333333,
+          "joint": 0.0,
+          "within_one": 0.0,
+          "nll": 2.833213,
+          "brier": 0.941176,
+          "sector_marginal": 0.666667
+        },
+        "maps/19.png": {
+          "n": 3,
+          "top1": 0.333333,
+          "top3": 0.666667,
+          "sector": 0.666667,
+          "joint": 0.333333,
+          "within_one": 0.333333,
+          "nll": 2.073934,
+          "brier": 0.797781,
+          "sector_marginal": 0.666667
+        },
+        "maps/2.png": {
+          "n": 12,
+          "top1": 0.25,
+          "top3": 0.333333,
+          "sector": 0.333333,
+          "joint": 0.25,
+          "within_one": 0.25,
+          "nll": 3.168127,
+          "brier": 0.957918,
+          "sector_marginal": 0.25
+        },
+        "maps/23.png": {
+          "n": 2,
+          "top1": 0.5,
+          "top3": 0.5,
+          "sector": 0.5,
+          "joint": 0.5,
+          "within_one": 0.5,
+          "nll": 2.805188,
+          "brier": 0.851745,
+          "sector_marginal": 0.5
+        },
+        "maps/39.png": {
+          "n": 3,
+          "top1": 0.666667,
+          "top3": 0.666667,
+          "sector": 1.0,
+          "joint": 0.666667,
+          "within_one": 0.666667,
+          "nll": 1.898106,
+          "brier": 0.611943,
+          "sector_marginal": 1.0
+        },
+        "maps/4.png": {
+          "n": 4,
+          "top1": 0.0,
+          "top3": 0.25,
+          "sector": 0.0,
+          "joint": 0.0,
+          "within_one": 0.0,
+          "nll": 3.902893,
+          "brier": 1.103141,
+          "sector_marginal": 0.0
+        },
+        "maps/46.png": {
+          "n": 6,
+          "top1": 0.333333,
+          "top3": 0.333333,
+          "sector": 0.333333,
+          "joint": 0.333333,
+          "within_one": 0.333333,
+          "nll": 2.348164,
+          "brier": 0.733943,
+          "sector_marginal": 0.333333
+        },
+        "maps/49.png": {
+          "n": 3,
+          "top1": 0.0,
+          "top3": 0.333333,
+          "sector": 0.333333,
+          "joint": 0.0,
+          "within_one": 0.333333,
+          "nll": 2.772589,
+          "brier": 0.9375,
+          "sector_marginal": 0.333333
+        },
+        "maps/55.png": {
+          "n": 3,
+          "top1": 0.0,
+          "top3": 0.0,
+          "sector": 0.333333,
+          "joint": 0.0,
+          "within_one": 0.0,
+          "nll": 2.639057,
+          "brier": 0.928571,
+          "sector_marginal": 0.333333
+        },
+        "maps/63.png": {
+          "n": 5,
+          "top1": 0.2,
+          "top3": 0.6,
+          "sector": 0.4,
+          "joint": 0.2,
+          "within_one": 0.4,
+          "nll": 3.341429,
+          "brier": 0.937726,
+          "sector_marginal": 0.4
+        },
+        "maps/65.png": {
+          "n": 4,
+          "top1": 0.0,
+          "top3": 0.25,
+          "sector": 0.25,
+          "joint": 0.0,
+          "within_one": 0.25,
+          "nll": 2.833213,
+          "brier": 0.941176,
+          "sector_marginal": 0.5
+        },
+        "maps/70.png": {
+          "n": 5,
+          "top1": 0.0,
+          "top3": 0.2,
+          "sector": 0.0,
+          "joint": 0.0,
+          "within_one": 0.0,
+          "nll": 3.225829,
+          "brier": 1.103455,
+          "sector_marginal": 0.0
+        }
+      },
+      "per_year": {
+        "2024": {
+          "n": 70,
+          "top1": 0.228571,
+          "top3": 0.385714,
+          "sector": 0.385714,
+          "joint": 0.228571,
+          "within_one": 0.285714,
+          "nll": 2.859103,
+          "brier": 0.888249,
+          "sector_marginal": 0.414286
+        }
+      },
+      "uniform_top1": 0.065711,
+      "uniform_top3": 0.197133,
+      "shuffled_top1": 0.12495,
+      "macro_bootstrap_95": [
+        0.11296,
+        0.32593
+      ]
+    }
+  },
+  "vector": {
+    "config": {
+      "method": "vector",
+      "params": {},
+      "protocol": "unseen",
+      "uses_geometry": true,
+      "input_mode": "media",
+      "data": "data/v2"
+    },
+    "metrics": {
+      "n": 283,
+      "top1": 0.219081,
+      "top3": 0.55477,
+      "sector": 0.434629,
+      "joint": 0.219081,
+      "within_one": 0.300353,
+      "nll": 2.338038,
+      "brier": 0.881714,
+      "sector_marginal": 0.487633,
+      "macro_top1": 0.225064,
+      "per_circuit": {
+        "maps/10.png": {
+          "n": 20,
+          "top1": 0.1,
+          "top3": 0.4,
+          "sector": 0.3,
+          "joint": 0.1,
+          "within_one": 0.15,
+          "nll": 2.526428,
+          "brier": 0.905113,
+          "sector_marginal": 0.5
+        },
+        "maps/14.png": {
+          "n": 23,
+          "top1": 0.173913,
+          "top3": 0.73913,
+          "sector": 0.391304,
+          "joint": 0.173913,
+          "within_one": 0.173913,
+          "nll": 2.264661,
+          "brier": 0.871546,
+          "sector_marginal": 0.478261
+        },
+        "maps/15.png": {
+          "n": 24,
+          "top1": 0.166667,
+          "top3": 0.458333,
+          "sector": 0.166667,
+          "joint": 0.166667,
+          "within_one": 0.166667,
+          "nll": 2.325965,
+          "brier": 0.88905,
+          "sector_marginal": 0.375
+        },
+        "maps/150.png": {
+          "n": 18,
+          "top1": 0.166667,
+          "top3": 0.388889,
+          "sector": 0.555556,
+          "joint": 0.166667,
+          "within_one": 0.388889,
+          "nll": 2.545978,
+          "brier": 0.91114,
+          "sector_marginal": 0.555556
+        },
+        "maps/151.png": {
+          "n": 13,
+          "top1": 0.153846,
+          "top3": 0.615385,
+          "sector": 0.230769,
+          "joint": 0.153846,
+          "within_one": 0.153846,
+          "nll": 2.45814,
+          "brier": 0.893859,
+          "sector_marginal": 0.230769
+        },
+        "maps/152.png": {
+          "n": 11,
+          "top1": 0.363636,
+          "top3": 0.363636,
+          "sector": 0.636364,
+          "joint": 0.363636,
+          "within_one": 0.454545,
+          "nll": 2.445821,
+          "brier": 0.894334,
+          "sector_marginal": 0.727273
+        },
+        "maps/19.png": {
+          "n": 9,
+          "top1": 0.0,
+          "top3": 0.777778,
+          "sector": 0.444444,
+          "joint": 0.0,
+          "within_one": 0.555556,
+          "nll": 1.851719,
+          "brier": 0.818971,
+          "sector_marginal": 0.555556
+        },
+        "maps/2.png": {
+          "n": 23,
+          "top1": 0.26087,
+          "top3": 0.782609,
+          "sector": 0.478261,
+          "joint": 0.26087,
+          "within_one": 0.26087,
+          "nll": 2.373961,
+          "brier": 0.878398,
+          "sector_marginal": 0.478261
+        },
+        "maps/23.png": {
+          "n": 9,
+          "top1": 0.444444,
+          "top3": 0.777778,
+          "sector": 0.666667,
+          "joint": 0.444444,
+          "within_one": 0.444444,
+          "nll": 2.151559,
+          "brier": 0.853382,
+          "sector_marginal": 0.777778
+        },
+        "maps/39.png": {
+          "n": 18,
+          "top1": 0.222222,
+          "top3": 0.777778,
+          "sector": 0.444444,
+          "joint": 0.222222,
+          "within_one": 0.388889,
+          "nll": 1.934792,
+          "brier": 0.828474,
+          "sector_marginal": 0.5
+        },
+        "maps/4.png": {
+          "n": 14,
+          "top1": 0.142857,
+          "top3": 0.571429,
+          "sector": 0.5,
+          "joint": 0.142857,
+          "within_one": 0.285714,
+          "nll": 2.26181,
+          "brier": 0.877746,
+          "sector_marginal": 0.357143
+        },
+        "maps/46.png": {
+          "n": 11,
+          "top1": 0.090909,
+          "top3": 0.363636,
+          "sector": 0.181818,
+          "joint": 0.090909,
+          "within_one": 0.090909,
+          "nll": 2.542791,
+          "brier": 0.903781,
+          "sector_marginal": 0.363636
+        },
+        "maps/49.png": {
+          "n": 10,
+          "top1": 0.4,
+          "top3": 0.6,
+          "sector": 0.5,
+          "joint": 0.4,
+          "within_one": 0.4,
+          "nll": 2.258223,
+          "brier": 0.866667,
+          "sector_marginal": 0.6
+        },
+        "maps/55.png": {
+          "n": 14,
+          "top1": 0.357143,
+          "top3": 0.428571,
+          "sector": 0.714286,
+          "joint": 0.357143,
+          "within_one": 0.5,
+          "nll": 2.282682,
+          "brier": 0.878875,
+          "sector_marginal": 0.428571
+        },
+        "maps/63.png": {
+          "n": 18,
+          "top1": 0.333333,
+          "top3": 0.666667,
+          "sector": 0.5,
+          "joint": 0.333333,
+          "within_one": 0.444444,
+          "nll": 2.184512,
+          "brier": 0.858663,
+          "sector_marginal": 0.611111
+        },
+        "maps/65.png": {
+          "n": 14,
+          "top1": 0.214286,
+          "top3": 0.357143,
+          "sector": 0.571429,
+          "joint": 0.214286,
+          "within_one": 0.285714,
+          "nll": 2.596593,
+          "brier": 0.913501,
+          "sector_marginal": 0.571429
+        },
+        "maps/70.png": {
+          "n": 34,
+          "top1": 0.235294,
+          "top3": 0.441176,
+          "sector": 0.411765,
+          "joint": 0.235294,
+          "within_one": 0.294118,
+          "nll": 2.448008,
+          "brier": 0.899083,
+          "sector_marginal": 0.441176
+        }
+      },
+      "per_year": {
+        "2023": {
+          "n": 75,
+          "top1": 0.133333,
+          "top3": 0.613333,
+          "sector": 0.306667,
+          "joint": 0.133333,
+          "within_one": 0.2,
+          "nll": 2.24531,
+          "brier": 0.869064,
+          "sector_marginal": 0.453333
+        },
+        "2024": {
+          "n": 70,
+          "top1": 0.342857,
+          "top3": 0.614286,
+          "sector": 0.471429,
+          "joint": 0.342857,
+          "within_one": 0.442857,
+          "nll": 2.278179,
+          "brier": 0.872607,
+          "sector_marginal": 0.428571
+        },
+        "2025": {
+          "n": 64,
+          "top1": 0.234375,
+          "top3": 0.484375,
+          "sector": 0.546875,
+          "joint": 0.234375,
+          "within_one": 0.34375,
+          "nll": 2.392431,
+          "brier": 0.890476,
+          "sector_marginal": 0.609375
+        },
+        "2026": {
+          "n": 74,
+          "top1": 0.175676,
+          "top3": 0.5,
+          "sector": 0.432432,
+          "joint": 0.175676,
+          "within_one": 0.22973,
+          "nll": 2.441602,
+          "brier": 0.895569,
+          "sector_marginal": 0.472973
+        }
+      },
+      "uniform_top1": 0.067046,
+      "uniform_top3": 0.201139,
+      "shuffled_top1": 0.083873,
+      "macro_bootstrap_95": [
+        0.17101,
+        0.2815
+      ]
+    }
+  }
+}

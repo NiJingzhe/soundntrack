@@ -1,6 +1,7 @@
 """Export only per-recording descriptors, map-based candidate profiles and labels."""
 
 import json
+import shutil
 
 import numpy as np
 
@@ -15,6 +16,8 @@ def export(data, out):
     if data.cached:
         raise ValueError("export needs a full WAV/PNG dataset")
     out.mkdir(parents=True, exist_ok=True)
+    if data.probabilities_required:
+        shutil.copyfile(data.root / "protocol.json", out / "protocol.json")
     ids = data.ids()
     audio = [features(data.query(i).audio) for i in ids]
     np.savez_compressed(

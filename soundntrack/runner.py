@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 
 from .dataset import Prediction, write
-from .score import score
+from .score import rank, score
 
 
 def available():
@@ -34,8 +34,6 @@ def folds(data, protocol, reference_year, test_year):
         for im in data.maps:
             src = [i for i in data.ids(reference_year) if data.questions[i]["image"] == im]
             dst = [i for i in data.ids(test_year) if data.questions[i]["image"] == im]
-            if dst and not src:
-                raise ValueError(f"No {reference_year} reference for {im}")
             if dst:
                 yield src, dst
     else:
@@ -52,7 +50,7 @@ def controls(data, rows, stats):
     for j, i in enumerate(ids):
         groups.setdefault((data.questions[i]["image"], data.years[i]), []).append(j)
     rng = np.random.default_rng(131)
-    guess = np.array([r["turns"][0] for r in rows])
+    guess = np.array([rank(r["probabilities"])[0] for r in rows])
     truth = np.array([data.answers[i]["turn"] for i in ids])
     indices = np.arange(len(rows))
     null = []
@@ -74,14 +72,21 @@ def evaluate(data, name, out, params, reference_year=2023, test_year=2024):
     vector = getattr(cls, "uses_geometry", False)
     ids = data.ids(test_year if protocol == "reference" else None)
     rows = []
+    missing = []
     for train, test in folds(data, protocol, reference_year, test_year):
+        if protocol == "reference" and not train:
+            missing.append(data.questions[test[0]]["image"])
+            for i in test:
+                n = len(data.sectors[data.questions[i]["image"]])
+                rows.append(dict(id=i, probabilities=[1 / n] * n))
+            continue
         method = cls(**params)
         method.fit([data.example(i, vector) for i in train])
         for i in test:
             pred = method.predict(data.query(i, vector))
             if not isinstance(pred, Prediction):
                 raise TypeError("predict must return soundntrack.dataset.Prediction")
-            rows.append(dict(id=i, sector=pred.sector, turns=pred.turns))
+            rows.append(dict(id=i, probabilities=list(pred.probabilities)))
     stats = score(data, rows, ids)
     controls(data, rows, stats)
     base = out / name
@@ -96,10 +101,10 @@ def evaluate(data, name, out, params, reference_year=2023, test_year=2024):
         data=data.root.as_posix(),
     )
     if protocol == "reference":
-        config.update(reference_year=reference_year, test_year=test_year)
+        config.update(reference_year=reference_year, test_year=test_year, uniform_fallback=missing)
     for filename, value in [("config", config), ("metrics", stats)]:
         (base / f"{filename}.json").write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
     print(
-        f"{name:12} {protocol:10} n={len(ids):4}  top1={stats['top1']:.2%}  top3={stats['top3']:.2%}  sector={stats['sector']:.2%}  -> {base}"
+        f"{name:12} {protocol:10} n={len(ids):4}  top1={stats['top1']:.2%}  top3={stats['top3']:.2%}  sector={stats['sector']:.2%}  NLL={stats['nll']:.3f}  Brier={stats['brier']:.3f}  -> {base}"
     )
     return stats

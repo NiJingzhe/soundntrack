@@ -28,7 +28,7 @@ def parse():
     )
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    def dataset(name, help_text, default="data/pilot"):
+    def dataset(name, help_text, default="data/v2"):
         p = sub.add_parser(name, help=help_text)
         p.add_argument(
             "--data",
@@ -53,12 +53,19 @@ def parse():
     s = dataset("score", "evaluate a JSONL file without retraining")
     s.add_argument("predictions", type=Path)
     s.add_argument("--year", type=int, help="score just this year (default all years)")
-    dataset("preview", "create a local self-test page in the dataset directory", "data/real")
+    one = dataset(
+        "blind", "call an adapter in a fresh directory and process per question", "data/v2"
+    )
+    one.add_argument("--out", type=Path, required=True)
+    one.add_argument("--year", type=int)
+    one.add_argument("--timeout", type=int, default=180)
+    one.add_argument("--adapter", nargs=argparse.REMAINDER, required=True)
+    dataset("preview", "create a local self-test page in the dataset directory")
     v = dataset("verify", "validate audio, maps, labels and disjoint splits")
     v.add_argument(
         "--deep", action="store_true", help="also compare against original recordings and telemetry"
     )
-    exp = dataset("export", "precompute benchmark features from a WAV/PNG dataset", "data/real")
+    exp = dataset("export", "precompute benchmark features from a WAV/PNG dataset")
     exp.add_argument("--out", type=Path, required=True)
     c = sub.add_parser("collect", help="cache inputs from a source catalog")
     c.add_argument("kind", choices=["maps", "timing", "audio"])
@@ -105,15 +112,17 @@ def main():
                 args.reference_year,
                 args.test_year,
             )
+    elif args.cmd == "blind":
+        from .blind import blind
+
+        print(json.dumps(blind(data, args.out, args.adapter, args.year, args.timeout), indent=2))
     elif args.cmd == "score":
         print(json.dumps(score(data, read(args.predictions), data.ids(args.year)), indent=2))
     elif args.cmd == "preview":
         from .preview import preview
 
         if data.cached:
-            raise ValueError(
-                "Playback requires WAVs and maps. Use --data data/real."
-            )
+            raise ValueError("Playback requires WAVs and maps. Use --data data/real.")
         preview(data)
     elif args.cmd == "verify":
         from .verify import deep, verify

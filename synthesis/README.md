@@ -1,5 +1,7 @@
 # Build more real pairs · 制作更多真实题
 
+[v2](../docs/v2.md) 包含完整单圈和剪辑片段。按已发布的时间戳复核全部 WAV 可运行 `python -m synthesis.replay --audio data/originals`。下文是完整单圈流程，新建数据集使用英文概率题面。
+
 [现有 283 道题](../data/real/)已包含音频和地图。直接运行 `python -m soundntrack preview` 即可试听。以下流程用于从真实整圈录音、计时和地图制作更多题。每条记录对应一个完整飞行圈。先从单圈测试，再增加来源。
 
 ## One lap
