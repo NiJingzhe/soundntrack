@@ -109,7 +109,16 @@ class Dataset:
 
     def load_media(self):
         self.questions = index(self.root / "questions.jsonl")
-        self.answers = index(self.root / "private/answers.jsonl")
+        # A release carries only the public pair manifest. Local builds retain
+        # extra telemetry and alignment diagnostics under private/.
+        self.pairs_path = self.root / "pairs.jsonl"
+        if self.pairs_path.is_file():
+            self.answers = {
+                i: {"id": i, **row["answer"]} for i, row in index(self.pairs_path).items()
+            }
+        else:
+            self.pairs_path = self.root / "private/pairs.jsonl"
+            self.answers = index(self.root / "private/answers.jsonl")
         if self.questions.keys() != self.answers.keys():
             raise ValueError("Answer and question IDs differ")
         self.maps = sorted({q["image"] for q in self.questions.values()})

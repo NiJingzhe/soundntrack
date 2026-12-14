@@ -6,18 +6,19 @@
 
 A driver brakes, downshifts and picks up the throttle. Given the circuit map and six seconds of onboard audio, predict **the numbered turn and timing sector at 3.00 seconds**.
 
-**283 real clips · 20 pole laps · 10 circuits · 2023 and 2024.** Every clip comes from a [Formula 1 onboard video](data/pilot/sources.json). No generated engine audio is used. [Listen to the source of the first question](https://www.youtube.com/watch?v=rweng8ZTfm4&t=51s) or [look up any clip by timestamp](data/pilot/index.csv).
+**283 real clips · 20 pole laps · 10 circuits · 2023 and 2024.** Every clip comes from a [Formula 1 onboard video](data/pilot/sources.json). No generated engine audio is used. [Listen to a 6-second WAV](https://raw.githubusercontent.com/NiJingzhe/soundntrack/main/data/real/audio/0130e729d1a5a8cd.wav) · [See its track map](data/real/maps/151.png) · [Watch the source](https://www.youtube.com/watch?v=rweng8ZTfm4&t=51s) · [Clip timestamps](data/pilot/index.csv).
 
 | I want to… | Start here |
 | --- | --- |
 | Train and score on real recording features | [Quick start](#quick-start) |
 | Read the dataset or submit predictions | [Data format](#data-format) |
-| Play clips, process WAVs or add laps | [Build from recordings](#build-from-recordings) |
+| Listen or use the maps and WAVs | [Play the benchmark](#play-the-benchmark) |
+| Add laps | [Build from recordings](#build-from-recordings) |
 | Run my own model | [Add a method](#add-a-method) |
 
 ## Quick start
 
-Use Python 3.12 from the repository root. The default CPU workflow retrains the models on **precomputed features from the real clips and maps**. It runs offline after installation. The public repository omits broadcast media and raw telemetry.
+Use Python 3.12 from the repository root. The default CPU workflow retrains the models on **precomputed features from the real clips and maps**. It runs offline after installation. The same 283 samples are included as [WAVs](data/real/audio/) paired with [10 PNG maps](data/real/maps/). A normal clone includes both formats.
 
 ```bash
 git clone https://github.com/NiJingzhe/soundntrack.git
@@ -42,6 +43,18 @@ python -m soundntrack run --method reference --reference-year 2023 --test-year 2
 python -m soundntrack score runs/pilot/reference/predictions.jsonl --year 2024
 ```
 
+## Play the benchmark
+
+```bash
+python -m soundntrack preview
+python -m soundntrack verify --data data/real
+python -m soundntrack run --data data/real --method png
+```
+
+Open `data/real/demo.html` in a browser to play the quiz offline. The preview uses the included audio and images. No source video, API access or reconstruction step is needed.
+
+Use [questions.jsonl](data/real/questions.jsonl) for blind inference. Each row links a six-second mono PCM16 WAV at 16 kHz to a numbered map. Resolve both paths relative to `data/real/`. The [paired manifest](data/real/pairs.jsonl) adds the turn, sector and original video timestamps for evaluation.
+
 ## Pilot results
 
 | Method | Evaluation | Clips | Turn top-1 | Turn top-3 | Sector |
@@ -62,9 +75,10 @@ python -m soundntrack score runs/pilot/reference/predictions.jsonl --year 2024
 ```python
 from soundntrack.dataset import Dataset
 
-data = Dataset("data/pilot")
+data = Dataset("data/real")
 q = data.query(data.ids()[0])
-print(q.cached.descriptors.shape, q.cached.profiles.shape)
+print(q.audio, q.image, q.prompt)
+# Switch to Dataset("data/pilot") for the same IDs with precomputed features.
 ```
 
 The [feature pack](data/pilot/) contains a 540-value audio descriptor and a 1,920-value spectral template per clip, plus candidate speed profiles with 31 points per turn. The map profile is a physics estimate. Each model receives the selected kind of profile. Feature rows are keyed by ID. [Labels](data/pilot/labels.jsonl) and timestamps are public for reproducibility. Keep test labels, timestamps, source metadata and neighboring clips out of model inputs.
@@ -77,19 +91,17 @@ For external models, use one JSON object per question. Supply an integer sector 
 
 ## Build from recordings
 
-For playback, direct multimodal inference or a new audio encoder, supply authorized lap recordings in `data/raw/audio/<id>.<ext>`. Match IDs in [sources.json](data/pilot/sources.json). Each recording must include the full timed lap with a little padding. Use an empty output directory.
+To regenerate the dataset or add new laps, supply authorized lap recordings in `data/raw/audio/<id>.<ext>`. Match IDs in [sources.json](data/pilot/sources.json). Each recording must include the full timed lap with a little padding. Use an empty output directory.
 
 ```bash
 python -m pip install -r synthesis/requirements.txt
 python -m soundntrack collect timing
 python -m soundntrack collect maps
-python -m soundntrack build --out data/real
-python -m soundntrack verify --data data/real --deep
-python -m soundntrack preview --data data/real
-python -m soundntrack run --data data/real --method all
+python -m soundntrack build --out data/rebuilt
+python -m soundntrack verify --data data/rebuilt --deep
 ```
 
-Open `data/real/demo.html` for the local quiz. For more laps, add a unique source ID, track, year, driver number, session key and lap number to a copy of the catalog. Pass `--sources my_sources.json` consistently to collection, build and deep verification. [Step-by-step guide](synthesis/README.md)
+For more laps, add a unique source ID, track, year, driver number, session key and lap number to a copy of the catalog. Pass `--sources my_sources.json` consistently to collection, build and deep verification. [Step-by-step guide](synthesis/README.md)
 
 ## Add a method
 
@@ -99,7 +111,7 @@ python -m soundntrack run --method my_method --param turn=1
 python -m soundntrack score runs/pilot/my_method/predictions.jsonl
 ```
 
-Implement `Method.fit(train)` and `Method.predict(query)` in the new package. Return `Prediction(sector=1, turns=[1, 2, 3])`. Each training example has a query, turn and sector. The runner instantiates a fresh model for each fold. Set `protocol` to `unseen` or `reference`. Use `query.cached` for precomputed features or `query.image`, `query.audio` and `query.prompt` for the local media workflow. Declare `uses_geometry=True` for vector experiments.
+Implement `Method.fit(train)` and `Method.predict(query)` in the new package. Return `Prediction(sector=1, turns=[1, 2, 3])`. Each training example has a query, turn and sector. The runner instantiates a fresh model for each fold. Set `protocol` to `unseen` or `reference`. Use `query.cached` for precomputed features or `query.image`, `query.audio` and `query.prompt` with `--data data/real`. Declare `uses_geometry=True` for vector experiments.
 
 [Method template](methods/_template/) · [Data contract](soundntrack/dataset.py) · [Evaluation loop](soundntrack/runner.py) · [Scoring](soundntrack/score.py)
 

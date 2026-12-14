@@ -1,6 +1,18 @@
 # 数据怎么用
 
-## 公开版 · data/pilot
+## 真实图音对 · data/real
+
+克隆后可以直接读取 [283 段 WAV](real/audio/) 与 [10 张 PNG](real/maps/)。[无标签题面](real/questions.jsonl) 和 [带标签配对清单](real/pairs.jsonl) 按 ID 与特征版一一对应。赛道图由地图坐标绘制，同赛道的两年共用一张。
+
+```bash
+python -m soundntrack preview
+python -m soundntrack verify --data data/real
+python -m soundntrack run --data data/real --method all
+```
+
+在浏览器中打开 `data/real/demo.html` 试听和答题。预览页含答案，不应交给受测系统。
+
+## 预计算特征 · data/pilot
 
 默认读取 **283 段真实车载录音的特征**，无需联网或下载视频。特征文件没有可播放的 PCM 波形。所有样本均可用 [index.csv](pilot/index.csv) 中的 id、source_id、起止秒数和 [sources.json](pilot/sources.json) 回查原视频。
 
@@ -18,7 +30,7 @@ item = data.query(data.ids()[0])
 print(item.cached.descriptors.shape, item.cached.profiles.shape)
 ```
 
-## 本地原始输入版 · data/real
+## 图音数据目录
 
 由[真实单圈流程](../synthesis/README.md)生成。下表路径相对数据集根目录。
 
@@ -29,11 +41,10 @@ print(item.cached.descriptors.shape, item.cached.profiles.shape)
 | `audio/*.wav` | 6 秒，16 kHz，单通道 PCM16，96,000 个采样点 |
 | `splits/by_circuit.json`、`splits/YYYY.txt` | 赛道分组及每个年份的 ID |
 | `geometry/*.json` | 绘图用的等距坐标、弯标里程、分段边界及各弯计时段。矢量实验使用 |
-| `private/answers.jsonl` | 每个 ID 的 sector 和 turn |
-| `private/pairs.jsonl` | 图音对、答案和来源，供审核或制作训练子集 |
-| `private/alignment.jsonl`、`private/excluded.jsonl` | 真实录音构建的同步质量与被剔除候选 |
+| `pairs.jsonl` | 发布版图音配对、答案和可追溯的来源与时间戳 |
+| `private/` | 自行构建时生成，含完整配对、答案、同步质量和被剔除候选 |
 
-`private/` 是数据用途标记。跑外部评测时只把当前题的 PNG、WAV 和 prompt 交给模型，ID 由调用方回填。避免提供完整视频、题集索引、上一题的预测、拆分、几何文件、文档示例或答案页。
+跑外部评测时只把当前题的 PNG、WAV 和 prompt 交给模型，ID 由调用方回填。避免提供完整视频、题集索引、上一题的预测、拆分、几何文件、文档示例或答案页。
 
 ## Read one pair
 
@@ -50,14 +61,14 @@ samples, rate = sf.read(root / item["audio"])
 print(item["id"], item["prompt"], len(samples) / rate)
 ```
 
-也可以用 `Dataset(root).query(id)` 获取未标注问题，或用 `Dataset(root).example(id)` 获取带标签训练题。真实数据的 `provenance` 记录 OpenF1 会话、车手、圈号、UTC 圈起、片段起止时间、中心时刻及附近速度、转速、挡位和残差。
+也可以用 `Dataset(root).query(id)` 获取未标注问题，或用 `Dataset(root).example(id)` 获取带标签训练题。发布版 `provenance` 记录采集来源、年份、车手、圈号和片段起止时间。本地重建后 `private/pairs.jsonl` 额外提供中心附近的速度、转速、挡位和残差。
 
 ## Predictions
 
 One line per evaluated ID. The first turn is the top-1 guess. Use one to three distinct integers in descending confidence order and an integer sector in 1..3.
 
 ```json
-{"id":"0130e729d1a5a8cd","sector":2,"turns":[3,4,2]}
+{"id":"0130e729d1a5a8cd","sector":2,"turns":[12,11,13]}
 ```
 
 ```bash

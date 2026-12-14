@@ -41,7 +41,7 @@ def verify(data):
     grouped = json.loads((root / "splits/by_circuit.json").read_text(encoding="utf-8"))
     expected = {im: [i for i, q in data.questions.items() if q["image"] == im] for im in data.maps}
     require(grouped == expected, "Invalid by_circuit split")
-    pairs = index(root / "private/pairs.jsonl")
+    pairs = index(data.pairs_path)
     require(pairs.keys() == data.questions.keys(), "Wrong pair IDs")
     for image in data.maps:
         png = trace(root / image)
@@ -85,7 +85,9 @@ def deep(data, sources, raw):
     from synthesis.locate import locate
     from synthesis.sync import SR, decode, run, timedata
 
-    pairs = read(data.root / "private/pairs.jsonl")
+    path = data.root / "private/pairs.jsonl"
+    require(path.is_file(), "Deep verification needs a local build with raw timing and lap data.")
+    pairs = read(path)
     require(
         {p["provenance"]["source_id"] for p in pairs} == {r["id"] for r in sources},
         "Select the original catalog and source IDs for this dataset",

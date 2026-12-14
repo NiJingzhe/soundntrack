@@ -1,6 +1,6 @@
 # 运行 baseline 与接入新方法
 
-仓库根目录执行 `python -m soundntrack run --method all`。默认读取 `data/pilot`。默认数据是 283 段真实录音的特征，模型每折重新训练。若要直接读 WAV 和 PNG，先按[构建指南](../synthesis/README.md)生成 `data/real`，再加 `--data data/real`。
+仓库根目录执行 `python -m soundntrack run --method all`。默认读取 `data/pilot`。默认数据是 283 段真实录音的特征，模型每折重新训练。直接读仓库中的 WAV 和 PNG 时，添加 `--data data/real`。
 
 | 方法 | 输入与实现 | 默认参数 |
 | --- | --- | --- |
@@ -30,7 +30,7 @@ python -m soundntrack run --method my_method --param turn=1
 python -m soundntrack score runs/pilot/my_method/predictions.jsonl
 ```
 
-公开特征版中 query.cached.descriptors 是 540 维音频向量，query.cached.retrieval 是归一化时频向量。query.cached.profiles 每行对应一个弯道，query.cached.sectors 与之同序。query.image、query.audio 和 query.geometry 均为 None。切换到本地原始输入版时 query.cached 为 None。
+特征版中 query.cached.descriptors 是 540 维音频向量，query.cached.retrieval 是归一化时频向量。query.cached.profiles 每行对应一个弯道，query.cached.sectors 与之同序。query.image、query.audio 和 query.geometry 均为 None。切换到图音版时 query.cached 为 None。
 
 修改 `methods/my_method/__init__.py` 导出的 `Method`。模板默认恒猜 S1/T1，方便先验证输入输出。
 
@@ -54,7 +54,7 @@ class Method:
         return Prediction(sector=1, turns=[self.turn])
 ```
 
-- `query.image` 与 `query.audio` 在本地原始输入版中是 pathlib.Path，`prompt` 是字符串。主任务 `geometry` 为 None。返回 Python 原生整数。外部模型响应应先解析和校验，再构造 Prediction。
+- `query.image` 与 `query.audio` 在图音版中是 pathlib.Path，`prompt` 是字符串。主任务 `geometry` 为 None。返回 Python 原生整数。外部模型响应应先解析和校验，再构造 Prediction。
 - `protocol="unseen"` 每折留出一整条赛道，其他赛道的题和标签交给 fit。需要至少两条赛道。每题独立调用 predict。每一折重新实例化模型。
 - `protocol="reference"` 只把同赛道参考年的标签交给 fit，测试年晚于参考年，每条测试赛道都要有对应模板。最终只评测试年。
 - `uses_geometry=True` 将绘图几何路径传给模型，必须标为独立实验。若方法需要额外数据，请记录所用信息。

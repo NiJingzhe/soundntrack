@@ -24,10 +24,10 @@ Twenty qualifying pole laps from the official Formula 1 channel, one per circuit
 - 从 298 个数字标记候选中剔除 15 个。6 段超出单圈，4 个相邻标记相隔不足 1 秒，3 个位置插值间隔大于 0.75 秒，2 个巴林 T5 距离分段线不到 0.65 秒。保留录音语音检测的最大帧概率为 0.076，筛查可能漏检。
 - 逐题核对切片波形、圈号、时间、地图和计时段，并抽查 2024 蒙扎 T1、T4、T8、T11 中心帧。其余为自动标注。打包特征和本地媒体两种模式在本次环境中四个方法的逐题预测一致。
 - 283 道题来自 20 条原始音轨，邻近弯可能重叠。未覆盖正赛车流、进出站和任意直道时间。独立留出赛道时 PNG 首选命中 80/283，前三覆盖 176/283。检索条件下 2024 有 3 道题缺少同弯参考模板。
-- The task is exploratory. The public labels make this an open development benchmark. Avoid using clip order, timestamps, held-out labels or source footage as shortcuts. Feature mode tests the learned mapping on precomputed inputs. Direct audio/image inference requires the local media workflow.
+- The task is exploratory. The public labels make this an open development benchmark. Avoid using clip order, timestamps, held-out labels or source footage as shortcuts. Feature mode tests the learned mapping on precomputed inputs. Use `--data data/real` for direct inference on the [included clips and maps](../data/real/).
 
 ## Sources
 
-Data provenance is documented in the [recording catalog](../data/pilot/sources.json), [OpenF1](https://openf1.org/docs/) and the [MultiViewer circuit service](https://api.multiviewer.app/api/v1/circuits/39/2024). The recordings, third-party artwork and raw feeds are excluded from this repository. Check the [Formula 1 guidelines](https://www.formula1.com/en/information/guidelines.4EOKE9RRqevL4niTK9kWyt) and relevant source terms before use or redistribution. This project is independent of Formula 1 and the data providers.
+Data provenance is documented in the [recording catalog](../data/pilot/sources.json), [OpenF1](https://openf1.org/docs/) and the [MultiViewer circuit service](https://api.multiviewer.app/api/v1/circuits/39/2024). The media directory contains short audio excerpts and maps drawn from circuit coordinates. Full recordings and raw telemetry feeds are excluded. No license to third-party material is granted by this repository. Check the [Formula 1 guidelines](https://www.formula1.com/en/information/guidelines.4EOKE9RRqevL4niTK9kWyt) and relevant source terms before use or redistribution. This project is independent of Formula 1 and the data providers.
 
 Related work includes [F1Audio](https://zenodo.org/records/21186137). This pilot was assembled independently.

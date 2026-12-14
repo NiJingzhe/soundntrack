@@ -11,7 +11,8 @@ from .dataset import read
 
 def preview(dataset):
     ROOT = dataset.root
-    data = read(ROOT / "private/pairs.jsonl")
+    local = ROOT / "private/pairs.jsonl"
+    data = read(local if local.is_file() else dataset.pairs_path)
     # Give listeners a clear example of a braking zone to begin with.
     data.sort(
         key=lambda q: not (q["provenance"]["source_id"] == "39-2024" and q["answer"]["turn"] == 1)

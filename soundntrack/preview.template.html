@@ -63,7 +63,10 @@ $('submit').onclick=()=>{
  panel.replaceChildren()
  const title=document.createElement('strong')
  title.textContent=(ok?'答对了':'答案')+' · S'+a.sector+' / T'+a.turn
- panel.append(title,document.createElement('br'),m.year+' '+m.track+' · '+m.driver+' · '+('第 '+m.lap_number+' 圈'),document.createElement('br'),'中心附近约 '+m.speed_kph+' km/h · '+m.gear+' 挡 · '+m.rpm+' rpm')
+ panel.append(title,document.createElement('br'),m.year+' '+m.track+' · '+m.driver+' · 第 '+m.lap_number+' 圈')
+ if(m.speed_kph!=null && m.gear!=null && m.rpm!=null){
+  panel.append(document.createElement('br'),'中心附近约 '+m.speed_kph+' km/h · '+m.gear+' 挡 · '+m.rpm+' rpm')
+ }
  if(m.video && m.video.startsWith('https://')){
   const link=document.createElement('a')
   const url=new URL(m.video);url.searchParams.set('t',Math.floor(m.clip_start_s)+'s')

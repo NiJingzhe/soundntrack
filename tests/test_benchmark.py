@@ -23,6 +23,26 @@ class BenchmarkTests(unittest.TestCase):
         self.assertEqual(q.cached.descriptors.shape, (540,))
         self.assertIsNone(q.audio)
 
+    def test_media_matches_feature_pack(self):
+        media = Dataset("data/real")
+        self.assertFalse(media.cached)
+        self.assertEqual(media.ids(), self.data.ids())
+        self.assertEqual(media.answers, self.data.answers)
+        self.assertEqual(media.years, self.data.years)
+        self.assertEqual(media.maps, self.data.maps)
+        self.assertEqual(len(media.maps), 10)
+        wavs = set()
+        maps = set()
+        for ident in media.ids():
+            q = media.query(ident)
+            self.assertIsNone(q.cached)
+            self.assertEqual(q.audio.name, ident + ".wav")
+            self.assertEqual(q.image, media.root / self.data.questions[ident]["image"])
+            wavs.add(q.audio)
+            maps.add(q.image)
+        self.assertEqual(wavs, set((media.root / "audio").glob("*.wav")))
+        self.assertEqual(maps, set((media.root / "maps").glob("*.png")))
+
     def test_protocols(self):
         data = self.data
         for mode in ("unseen", "reference"):

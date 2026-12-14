@@ -28,13 +28,13 @@ def parse():
     )
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    def dataset(name, help_text):
+    def dataset(name, help_text, default="data/pilot"):
         p = sub.add_parser(name, help=help_text)
         p.add_argument(
             "--data",
             type=Path,
-            default=Path("data/pilot"),
-            help="dataset directory (default data/pilot)",
+            default=Path(default),
+            help=f"dataset directory (default {default})",
         )
         return p
 
@@ -53,17 +53,17 @@ def parse():
     s = dataset("score", "evaluate a JSONL file without retraining")
     s.add_argument("predictions", type=Path)
     s.add_argument("--year", type=int, help="score just this year (default all years)")
-    dataset("preview", "create a local self-test page in the dataset directory")
+    dataset("preview", "create a local self-test page in the dataset directory", "data/real")
     v = dataset("verify", "validate audio, maps, labels and disjoint splits")
     v.add_argument(
         "--deep", action="store_true", help="also compare against original recordings and telemetry"
     )
-    exp = dataset("export", "precompute benchmark features from a local WAV/PNG dataset")
+    exp = dataset("export", "precompute benchmark features from a WAV/PNG dataset", "data/real")
     exp.add_argument("--out", type=Path, required=True)
     c = sub.add_parser("collect", help="cache inputs from a source catalog")
     c.add_argument("kind", choices=["maps", "timing", "audio"])
     b = sub.add_parser("build", help="align recordings with telemetry and construct a dataset")
-    b.add_argument("--out", type=Path, default=Path("data/real"))
+    b.add_argument("--out", type=Path, default=Path("data/rebuilt"))
     for p in [b, c, v]:
         p.add_argument("--sources", type=Path, default=Path("data/pilot/sources.json"))
         p.add_argument("--raw", type=Path, default=Path("data/raw"))
@@ -112,7 +112,7 @@ def main():
 
         if data.cached:
             raise ValueError(
-                "Playback requires real WAVs and maps. Build a local dataset and pass --data data/real."
+                "Playback requires WAVs and maps. Use --data data/real."
             )
         preview(data)
     elif args.cmd == "verify":
