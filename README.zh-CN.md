@@ -114,5 +114,3 @@ python -m pip install -r synthesis/requirements.txt
 python -m synthesis.replay --audio data/originals --out data/replayed
 python -m soundntrack verify --data data/replayed
 ```
-
-[旧版 283 条](data/real/)和[旧版特征](data/pilot/)仍可通过 `--data data/real` 及 `--data data/pilot` 读取。v2 保留了其中 56 条，另加 227 条。两个版本存在交集，切勿直接分作训练集和测试集。[历史实验](docs/pilot.md) · [旧版代码和提交格式](https://github.com/NiJingzhe/soundntrack/tree/2b49892)

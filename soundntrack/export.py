@@ -16,7 +16,7 @@ def export(data, out):
     if data.cached:
         raise ValueError("export needs a full WAV/PNG dataset")
     out.mkdir(parents=True, exist_ok=True)
-    if data.probabilities_required:
+    if (data.root / "protocol.json").is_file():
         shutil.copyfile(data.root / "protocol.json", out / "protocol.json")
     ids = data.ids()
     audio = [features(data.query(i).audio) for i in ids]

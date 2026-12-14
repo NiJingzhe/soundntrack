@@ -27,42 +27,22 @@ def score(data, predictions, ids):
         raise ValueError("Each prediction must include a string id")
     if len(predictions) != len(ids) or {p["id"] for p in predictions} != set(ids):
         raise ValueError("Expected exactly one prediction for each selected question")
-    legacy = "turns" in predictions[0]
-    if legacy and data.probabilities_required:
-        raise ValueError("This dataset requires a full probability vector")
-    fields = {"id", "turns", "sector"} if legacy else {"id", "probabilities"}
-    names = ["top1", "top3", "sector", "joint", "within_one"]
-    if not legacy:
-        names.extend(["nll", "brier", "sector_marginal"])
+    names = ["top1", "top3", "sector", "joint", "within_one", "nll", "brier", "sector_marginal"]
     rows, years = {}, {}
     for p in predictions:
         ident = p["id"]
-        if set(p) != fields:
-            raise ValueError(f"Unexpected or mixed prediction schema for {ident}")
+        if set(p) != {"id", "probabilities"}:
+            raise ValueError(f"Expected id and probabilities for {ident}")
         image = data.questions[ident]["image"]
         sectors = data.sectors[image]
         a = data.answers[ident]
-        extra = []
-        if legacy:
-            turns, sector = p["turns"], p["sector"]
-            if (
-                type(sector) is not int
-                or sector not in (1, 2, 3)
-                or type(turns) is not list
-                or not 1 <= len(turns) <= 3
-                or any(type(t) is not int or not 1 <= t <= len(sectors) for t in turns)
-                or len(set(turns)) != len(turns)
-            ):
-                raise ValueError(f"Invalid sector or turn list for {ident}")
-        else:
-            probs = validate(p["probabilities"], len(sectors))
-            turns = rank(probs)
-            sector = sectors[turns[0] - 1]
-            mass = np.bincount(sectors, weights=probs, minlength=4)
-            target = a["turn"] - 1
-            nll = -math.log(max(probs[target], 1e-15))
-            probs[target] -= 1
-            extra = [nll, probs @ probs, int(mass.argmax()) == a["sector"]]
+        probs = validate(p["probabilities"], len(sectors))
+        turns = rank(probs)
+        sector = sectors[turns[0] - 1]
+        mass = np.bincount(sectors, weights=probs, minlength=4)
+        target = a["turn"] - 1
+        nll = -math.log(max(probs[target], 1e-15))
+        probs[target] -= 1
         exact = turns[0] == a["turn"]
         right = sector == a["sector"]
         row = [
@@ -71,7 +51,9 @@ def score(data, predictions, ids):
             right,
             exact and right,
             abs(turns[0] - a["turn"]) <= 1,
-            *extra,
+            nll,
+            probs @ probs,
+            int(mass.argmax()) == a["sector"],
         ]
         rows.setdefault(image, []).append(row)
         years.setdefault(str(data.years[ident]), []).append(row)

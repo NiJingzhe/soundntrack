@@ -30,7 +30,7 @@ class ProbabilityTests(unittest.TestCase):
                 validate(bad, 2)
         i = self.data.ids()[0]
         with self.assertRaises(ValueError):
-            score(self.data, [dict(id=i, sector=1, turns=[1])], [i])
+            score(self.data, [dict(id=i)], [i])
 
     def test_metrics(self):
         d = self.data
@@ -71,7 +71,6 @@ print(json.dumps(dict(probabilities=[1/{n}]*{n})))
     def test_release(self):
         data = self.data
         self.assertEqual(len(data.ids()), 283)
-        self.assertEqual(len(set(data.ids()) & set(Dataset("data/real").ids())), 56)
         self.assertEqual(set(data.years.values()), {2023, 2024, 2025, 2026})
         self.assertTrue(PROBABILITY_PROMPT.isascii())
         self.assertEqual({q["prompt"] for q in data.questions.values()}, {PROBABILITY_PROMPT})

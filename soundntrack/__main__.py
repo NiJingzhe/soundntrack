@@ -72,7 +72,7 @@ def parse():
     b = sub.add_parser("build", help="align recordings with telemetry and construct a dataset")
     b.add_argument("--out", type=Path, default=Path("data/rebuilt"))
     for p in [b, c, v]:
-        p.add_argument("--sources", type=Path, default=Path("data/pilot/sources.json"))
+        p.add_argument("--sources", type=Path, default=Path("synthesis/example.json"))
         p.add_argument("--raw", type=Path, default=Path("data/raw"))
         p.add_argument("--id", nargs="+", help="select one or more recording IDs")
     return parser.parse_args()
@@ -122,7 +122,7 @@ def main():
         from .preview import preview
 
         if data.cached:
-            raise ValueError("Playback requires WAVs and maps. Use --data data/real.")
+            raise ValueError("Playback requires WAVs and maps. Use --data data/v2.")
         preview(data)
     elif args.cmd == "verify":
         from .verify import deep, verify
@@ -130,7 +130,9 @@ def main():
         verify(data)
         if args.deep:
             if data.cached:
-                raise ValueError("Deep verification requires --data data/real")
+                raise ValueError(
+                    "Deep verification requires a dataset built from the selected source catalog."
+                )
             deep(data, sources, args.raw)
 
 

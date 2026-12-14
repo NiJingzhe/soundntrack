@@ -4,6 +4,7 @@ from pathlib import Path
 
 from soundntrack.__main__ import parameters
 from soundntrack.dataset import Dataset, read
+from soundntrack.export import export
 from soundntrack.runner import available, evaluate, folds
 from soundntrack.score import score
 from soundntrack.verify import verify
@@ -12,7 +13,11 @@ from soundntrack.verify import verify
 class BenchmarkTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.data = Dataset("data/pilot")
+        cls.media = Dataset("data/v2")
+        tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(tmp.cleanup)
+        export(cls.media, Path(tmp.name))
+        cls.data = Dataset(tmp.name)
 
     def test_sample(self):
         verify(self.data)
@@ -24,13 +29,13 @@ class BenchmarkTests(unittest.TestCase):
         self.assertIsNone(q.audio)
 
     def test_media_matches_feature_pack(self):
-        media = Dataset("data/real")
+        media = self.media
         self.assertFalse(media.cached)
         self.assertEqual(media.ids(), self.data.ids())
         self.assertEqual(media.answers, self.data.answers)
         self.assertEqual(media.years, self.data.years)
         self.assertEqual(media.maps, self.data.maps)
-        self.assertEqual(len(media.maps), 10)
+        self.assertEqual(len(media.maps), 17)
         wavs = set()
         maps = set()
         for ident in media.ids():
@@ -55,8 +60,16 @@ class BenchmarkTests(unittest.TestCase):
                 if mode == "unseen":
                     self.assertTrue(test_maps.isdisjoint(train_maps))
                 else:
-                    self.assertEqual(train_maps, test_maps)
-                    self.assertEqual({data.years[i] for i in train}, {2023})
+                    if train:
+                        self.assertEqual(train_maps, test_maps)
+                        self.assertEqual({data.years[i] for i in train}, {2023})
+                    else:
+                        self.assertFalse(
+                            any(
+                                data.questions[i]["image"] == next(iter(test_maps))
+                                for i in data.ids(2023)
+                            )
+                        )
                 tested.extend(test)
             self.assertCountEqual(tested, data.ids(2024 if mode == "reference" else None))
         with self.assertRaises(ValueError):
@@ -64,21 +77,17 @@ class BenchmarkTests(unittest.TestCase):
 
     def test_invalid_predictions(self):
         data = self.data
-        perfect = [
-            dict(id=i, sector=a["sector"], turns=[a["turn"]]) for i, a in data.answers.items()
-        ]
+        perfect = []
+        for i, a in data.answers.items():
+            n = len(data.sectors[data.questions[i]["image"]])
+            p = [0.0] * n
+            p[a["turn"] - 1] = 1.0
+            perfect.append(dict(id=i, probabilities=p))
         self.assertEqual(score(data, perfect, data.ids())["joint"], 1)
         for bad in [perfect[1:], perfect[1:] + perfect[1:2]]:
             with self.assertRaises(ValueError):
                 score(data, bad, data.ids())
-        for patch in [
-            dict(turns=[1, 1]),
-            dict(turns=[]),
-            dict(turns=[0]),
-            dict(turns=[True]),
-            dict(turns=[100]),
-            dict(sector=4),
-        ]:
+        for patch in [dict(probabilities=[]), dict(extra=True), dict(probabilities=[1])]:
             with self.assertRaises(ValueError):
                 score(data, [perfect[0] | patch] + perfect[1:], data.ids())
 

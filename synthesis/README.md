@@ -2,7 +2,7 @@
 
 [v2](../docs/v2.md) 包含完整单圈和剪辑片段。按已发布的时间戳复核全部 WAV 可运行 `python -m synthesis.replay --audio data/originals`。下文是完整单圈流程，新建数据集使用英文概率题面。
 
-[现有 283 道题](../data/real/)已包含音频和地图。直接运行 `python -m soundntrack preview` 即可试听。以下流程用于从真实整圈录音、计时和地图制作更多题。每条记录对应一个完整飞行圈。先从单圈测试，再增加来源。
+[现有 283 道题](../data/v2/)已包含音频和地图。直接运行 `python -m soundntrack preview` 即可试听。以下流程用于从真实整圈录音、计时和地图制作更多题。每条记录对应一个完整飞行圈。先从单圈测试，再增加来源。
 
 ## One lap
 
@@ -21,7 +21,7 @@ python -m soundntrack preview --data data/monza
 
 ## Add recordings
 
-Copy [sources.json](../data/pilot/sources.json) to `data/my_sources.json`. Append objects like the one below. Pass the same `--sources data/my_sources.json` to collect, build and deep verification. An optional suffix in the ID distinguishes multiple drivers or laps. Use a new ID if a source changes.
+Copy [example.json](example.json) to `data/my_sources.json`. Append objects like the one below. Pass the same `--sources data/my_sources.json` to collect, build and deep verification. An optional suffix in the ID distinguishes multiple drivers or laps. Use a new ID if a source changes.
 
 ```json
 {
@@ -56,6 +56,6 @@ python -m soundntrack run --data data/expanded_features --method png
 
 [同步](sync.py) 通过 RPM 阶次与音频频谱拟合视频偏移。[定位](locate.py) 对齐车身位置与地图，通过速度积分处理交叉桥和计时线附近的歧义。[构建](build.py) 过滤不稳定片段，再以过弯标记为中心截取 6 秒。地图通过 [render.py](render.py) 绘制。跨年沿用同一布局及分段边界。
 
-查看 `private/alignment.jsonl`、`private/excluded.jsonl` 和 `private/pairs.jsonl`，抽查中心帧、位置残差、分段归属和视频链接。若某圈同步失败，先检查圈号、比赛场次、视频剪辑和录音覆盖。详见[试验记录](../docs/pilot.md)。
+查看 `private/alignment.jsonl`、`private/excluded.jsonl` 和 `private/pairs.jsonl`，抽查中心帧、位置残差、分段归属和视频链接。若某圈同步失败，先检查圈号、比赛场次、视频剪辑和录音覆盖。详见[对齐与抽样说明](../docs/v2.md)。
 
 Export writes descriptors, candidate profiles and labels only. Keep the catalog and provenance separately for auditing. Check redistribution permissions before sharing any new data.

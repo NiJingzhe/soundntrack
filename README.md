@@ -114,5 +114,3 @@ python -m pip install -r synthesis/requirements.txt
 python -m synthesis.replay --audio data/originals --out data/replayed
 python -m soundntrack verify --data data/replayed
 ```
-
-The [original 283 clips](data/real/) and [feature pack](data/pilot/) remain available via `--data data/real` and `--data data/pilot`. v2 retains 56 of those clips and adds 227. Treat the releases as overlapping. For historical results and the older ranked submission format see [the pilot](docs/pilot.md) and [the original code](https://github.com/NiJingzhe/soundntrack/tree/2b49892). This is an independent research project.

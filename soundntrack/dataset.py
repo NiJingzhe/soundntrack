@@ -14,12 +14,6 @@ PROBABILITY_PROMPT = (
     'Return only a JSON object of the form {"probabilities":[p1,...,pN]} with numeric values.'
 )
 
-PROMPT = (
-    "根据赛道图与 6 秒车载音频，判断第 3.00 秒车辆正经过图中哪个编号弯道，"
-    "以及所属计时段。按可能性从高到低给出 1 至 3 个不同弯号。"
-    '只返回 JSON，格式为 {"sector":整数,"turns":[整数,...]}。sector 取 1、2 或 3。'
-)
-
 
 @dataclass(frozen=True)
 class Features:
@@ -78,7 +72,6 @@ def index(path):
 class Dataset:
     def __init__(self, root):
         self.root = Path(root)
-        self.probabilities_required = (self.root / "protocol.json").is_file()
         self.cached = (self.root / "features.npz").exists()
         if self.cached:
             self.load_features()
@@ -110,7 +103,7 @@ class Dataset:
                 id=i,
                 image=r["circuit"],
                 audio=None,
-                prompt=PROBABILITY_PROMPT if self.probabilities_required else PROMPT,
+                prompt=PROBABILITY_PROMPT,
             )
             for i, r in labels.items()
         }

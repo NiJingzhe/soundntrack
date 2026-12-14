@@ -2,7 +2,7 @@
 
 [English instructions](../README.md) · [中文说明](../README.zh-CN.md)
 
-Copy [the template](_template/) into a new Python package under this directory. Use `Method.fit(train)` to learn from labeled examples and `Method.predict(query)` to output one independent distribution. No test IDs, source lookup, answer keys or cross-question state are permitted. The default data are real WAV and PNG pairs. Pass `--data data/pilot` for the legacy feature pack.
+Copy [the template](_template/) into a new Python package under this directory. Use `Method.fit(train)` to learn from labeled examples and `Method.predict(query)` to output one independent distribution. No test IDs, source lookup, answer keys or cross-question state are permitted. The default data are real WAV and PNG pairs.
 
 ```python
 from soundntrack.dataset import Prediction
